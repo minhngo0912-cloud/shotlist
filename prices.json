@@ -2,21 +2,21 @@
  "q343": {
   "new": {
    "price": 7950,
-   "seller": "Leica Store US (Leica Camera Inc)",
+   "seller": "Leica Store USA (Leica Camera Inc)",
    "url": "https://leicacamerausa.com/leica-q3-43.html",
    "stock": "In stock"
   },
   "used": {
-   "low": 6139,
+   "low": 6339,
    "high": 7023,
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/leica-q3-43",
-   "cond": "Good",
+   "cond": "Excellent",
    "n": 14
   },
-  "notes": "Adorama also $7,950. B&H blocked. MPB showed 8 of 13 units; KEH $6,805-7,023 (Bargain grade skipped). eBay sold/BIN pages blocked, no price snippets.",
-  "tip": "No discounts right now; a used Q3 43 in good shape costs about $1,800 less than new at $7,950.",
-  "checked": "2026-12-01",
+  "notes": "Adorama also $7,950. B&H blocked. MPB says 15 units from $5,409, but only 8 shown, so the low is from those. KEH from $6,805 EX. eBay page not permitted; search snippets showed no prices.",
+  "tip": "No discounts on a new Q3 43 right now; used units in excellent condition run about $1,000-1,600 under the $7,950 list price.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -94,27 +94,32 @@
     "d": "2026-12-01",
     "new": 7950,
     "used": 6139
+   },
+   {
+    "d": "2026-12-04",
+    "new": 7950,
+    "used": 6339
    }
   ]
  },
  "q328": {
   "new": {
    "price": 7350,
-   "seller": "Leica Store US (Leica Camera Inc)",
-   "url": "https://www.leicacamerausa.com/leica-q3-black.html",
+   "seller": "Leica Store USA (Leica Camera Inc)",
+   "url": "https://leicacamerausa.com/leica-q3-black.html",
    "stock": "In stock"
   },
   "used": {
-   "low": 5689,
+   "low": 5359,
    "high": 6278,
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/leica-q3",
-   "cond": "Excellent",
-   "n": 15
+   "cond": "Good",
+   "n": 16
   },
-  "notes": "Adorama also $7,350. B&H blocked. MPB showed 8 of 13 units (hidden ones may be cheaper). KEH $6,186-6,278. No Q3 successor announced. eBay blocked.",
-  "tip": "Still current at $7,350 with no deals; a Q4 is only rumoured, so used Excellent units around $5,700-6,300 are the value pick.",
-  "checked": "2026-12-01",
+  "notes": "Adorama $7,350. B&H showed in stock, 'save up to $920' but no readable price. Best Buy unclear. Leica US lists no Q4. eBay page not permitted; snippets lacked prices.",
+  "tip": "The Q3 is still current with no newer model, and used ones in good shape sell for $1,000-2,000 less than new.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -192,6 +197,11 @@
     "d": "2026-12-01",
     "new": 7350,
     "used": 5689
+   },
+   {
+    "d": "2026-12-04",
+    "new": 7350,
+    "used": 5359
    }
   ]
  },
@@ -199,27 +209,19 @@
   "new": {
    "price": 1799,
    "seller": "Adorama",
-   "url": "https://www.adorama.com/fujifilm-x100vi-digital-camera/p/ifjx1006",
+   "url": "https://www.adorama.com/ifjx1006b.html",
    "stock": "Backordered"
   },
   "used": {
-   "low": 1949,
-   "high": 2199,
+   "low": 2069,
+   "high": 2209,
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/fujifilm-x100-vi",
-   "cond": "Good",
-   "n": 100
+   "n": 106
   },
-  "ebay": {
-   "low": 1850,
-   "high": 2295,
-   "cond": "Pre-Owned",
-   "n": 5,
-   "url": "https://www.ebay.com/shop/x100vi?_nkw=x100vi"
-  },
-  "notes": "B&H and eBay sold page blocked; Fuji shop showed no price; KEH silver $1,780 grade/stock unclear, black out of stock. eBay US fixed-price only; seller feedback not seen.",
-  "tip": "New units are backordered at list price, so a used one from MPB costs more than waiting; buy new if you can wait.",
-  "checked": "2026-12-01",
+  "notes": "B&H blocked; Best Buy $2,699 unclear. MPB low not tied to a visible grade. KEH unavailable. eBay sold page blocked, snippets had no prices.",
+  "tip": "New units cost less than used but are backordered; used ones sell for about $300 over list if you need one now.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -298,36 +300,34 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 1850,
     "new": 1799,
-    "used": 1949,
-    "eb": 1850
+    "used": 1949
+   },
+   {
+    "d": "2026-12-04",
+    "new": 1799,
+    "used": 2069
    }
   ]
  },
  "griv": {
   "new": {
-   "price": 1600,
+   "price": 1597,
    "seller": "Adorama",
-   "url": "https://www.adorama.com/ricoh-gr-iv-digital-camera-aps-c/p/ircgr4n"
+   "url": "https://www.adorama.com/ircgr4n.html",
+   "stock": "Slight delay"
   },
   "used": {
-   "low": 1459,
+   "low": 1419,
    "high": 1499,
    "seller": "MPB",
-   "url": "https://www.mpb.com/en-us/product/ricoh-gr-iv",
-   "cond": "Excellent",
-   "n": 17
+   "url": "https://www.mpb.com/en-us/product/ricoh-gr-iv/sku-3975342",
+   "n": 18
   },
-  "ebay": {
-   "low": 1399,
-   "high": 1399,
-   "cond": "Pre-Owned",
-   "n": 1,
-   "url": "https://www.ebay.com/shop/ricoh-gr-iv?_nkw=ricoh+gr+iv"
-  },
-  "notes": "Ricoh US store also $1,599.95, Add to Cart, stock not stated. B&H blocked; no KEH listing found; eBay sold data unavailable; only 1 US used eBay listing seen.",
-  "tip": "New is orderable at list price and used saves only about $100, so new with full warranty is the better buy.",
-  "checked": "2026-12-01",
+  "notes": "B&H and Ricoh US store out of stock (Ricoh $1,599.95). MPB low not tied to a visible grade. KEH blocked. eBay sold page blocked.",
+  "tip": "New stock is scarce, so a like-new used copy saves only about $100 but ships right away.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -404,18 +404,23 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 1399,
     "new": 1600,
-    "used": 1459,
-    "eb": 1399
+    "used": 1459
+   },
+   {
+    "d": "2026-12-04",
+    "new": 1597,
+    "used": 1419
    }
   ]
  },
  "griiix": {
   "new": {
-   "price": 1250,
-   "seller": "Ricoh Imaging US",
-   "url": "https://us.ricoh-imaging.com/products/griiix",
-   "stock": "Out of stock"
+   "price": 1247,
+   "seller": "Adorama",
+   "url": "https://www.adorama.com/ricoh-gr-iiix-compact-digital-camera-24-mp-aps-c/p/ircgr3x",
+   "stock": "Limited quantity"
   },
   "used": {
    "low": 1109,
@@ -423,18 +428,25 @@
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/ricoh-gr-iiix",
    "cond": "Excellent",
-   "n": 14
+   "n": 8
+  },
+  "sold": {
+   "median": 990,
+   "low": 990,
+   "high": 990,
+   "n": 1,
+   "url": "https://www.ebay.com/sch/i.html?_nkw=ricoh+gr+iiix&LH_Sold=1&LH_Complete=1"
   },
   "ebay": {
-   "low": 1100,
+   "low": 1150,
    "high": 1400,
-   "cond": "Pre-Owned",
-   "n": 5,
+   "cond": "Pre-owned",
+   "n": 3,
    "url": "https://www.ebay.com/shop/ricoh-iiix?_nkw=ricoh+iiix"
   },
-  "notes": "Adorama: no longer available; B&H blocked. MPB lists from $1,069 but that unit's grade unseen. KEH from $1,118, grade unclear. eBay sold data unavailable.",
-  "tip": "New stock has dried up, so a used one from MPB or eBay is the realistic way to buy this camera now.",
-  "checked": "2026-12-01",
+  "notes": "B&H blocked; Ricoh US $1,250 sold out; other Adorama URL says unavailable. KEH from $1,118, grade unclear. Sold: 1 sale (Nov 18) seen; sold page blocked.",
+  "tip": "New stock is scarce (Ricoh's own store is sold out), so a like-new used unit saves about $100 and is easier to find.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -515,9 +527,15 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 1100,
     "new": 1250,
+    "used": 1109
+   },
+   {
+    "d": "2026-12-04",
+    "new": 1247,
     "used": 1109,
-    "eb": 1100
+    "eb": 1150
    }
   ]
  },
@@ -525,14 +543,14 @@
   "new": {
    "price": 4898,
    "seller": "Adorama",
-   "url": "https://www.adorama.com/ISORX1R3.html"
+   "url": "https://www.adorama.com/isorx1r3.html"
   },
   "deal": {
    "price": 4898,
    "was": 5098,
    "what": "$200 off list price",
    "seller": "Adorama",
-   "url": "https://www.adorama.com/ISORX1R3.html"
+   "url": "https://www.adorama.com/isorx1r3.html"
   },
   "used": {
    "low": 4299,
@@ -542,16 +560,23 @@
    "cond": "Like new",
    "n": 4
   },
+  "sold": {
+   "median": 3949,
+   "low": 3949,
+   "high": 3949,
+   "n": 1,
+   "url": "https://www.ebay.com/sch/i.html?_nkw=sony+rx1r+iii&LH_Sold=1&LH_Complete=1"
+  },
   "ebay": {
-   "low": 3640,
+   "low": 3625,
    "high": 4791,
-   "cond": "Pre-Owned",
-   "n": 4,
+   "cond": "Pre-owned",
+   "n": 3,
    "url": "https://www.ebay.com/shop/sony-rx1r-iii?_nkw=sony+rx1r+iii"
   },
-  "notes": "Best Buy also $4,898. B&H new page blocked. KEH EX $4,320. eBay sold page blocked, search showed no sold prices. eBay seller feedback not checked.",
-  "tip": "New is $200 off at $4,898, but like-new used units cost about $600 less and eBay listings go lower still.",
-  "checked": "2026-12-01",
+  "notes": "B&H blocked; Sony US store not reachable; Best Buy also $4,898. KEH EX $4,320. Only 1 eBay sale in 30 days seen (Nov 14); sold page blocked.",
+  "tip": "New is $200 off at $4,898, but a used one on eBay can save over $1,000 if you can live without a full warranty.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -632,9 +657,15 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 3640,
+    "new": 4898,
+    "used": 4299
+   },
+   {
+    "d": "2026-12-04",
     "new": 4898,
     "used": 4299,
-    "eb": 3640
+    "eb": 3625
    }
   ]
  },
@@ -642,33 +673,25 @@
   "new": {
    "price": 1799,
    "seller": "Adorama",
-   "url": "https://www.adorama.com/IFJXE5SK.html"
+   "url": "https://www.adorama.com/ifjxe5sk.html"
   },
   "deal": {
    "price": 1799,
    "was": 1899,
-   "what": "$100 off silver lens kit",
+   "what": "$100 off list (silver kit)",
    "seller": "Adorama",
-   "url": "https://www.adorama.com/IFJXE5SK.html"
+   "url": "https://www.adorama.com/ifjxe5sk.html"
   },
   "used": {
    "low": 1319,
    "high": 1369,
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/fujifilm-x-e5",
-   "cond": "Excellent",
-   "n": 9
+   "n": 30
   },
-  "ebay": {
-   "low": 1699,
-   "high": 1710,
-   "cond": "Excellent",
-   "n": 2,
-   "url": "https://www.ebay.com/shop/fujifilm-xe5?_nkw=fujifilm+x-e5"
-  },
-  "notes": "New=silver kit; Best Buy $1,899.99. Used MPB is BODY ONLY (no kit listed); KEH, B&H, Fujifilm shop blocked. eBay = kit, only 2 US. Sold: no data.",
-  "tip": "The silver lens kit is $100 off new; used prices are mostly body-only, so add the 23mm lens cost when comparing.",
-  "checked": "2026-12-01",
+  "notes": "Used is BODY ONLY (MPB had no kits). B&H and KEH blocked. Best Buy black kit $1,899.99. Stock not stated. eBay blocked.",
+  "tip": "The silver lens kit is $100 off at Adorama right now, which makes new a better deal than a used body plus a separate lens.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -740,24 +763,29 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 1699,
     "new": 1799,
-    "used": 1319,
-    "eb": 1699
+    "used": 1319
+   },
+   {
+    "d": "2026-12-04",
+    "new": 1799,
+    "used": 1319
    }
   ]
  },
  "m11": {
   "used": {
    "low": 6419,
-   "high": 7075,
+   "high": 6819,
    "seller": "MPB",
    "url": "https://www.mpb.com/en-us/product/leica-m11-black-20200",
    "cond": "Good",
-   "n": 9
+   "n": 5
   },
-  "notes": "New discontinued: Adorama 'no longer available', Leica US store lists only Glossy Black edition. MPB black 5 units; KEH silver $7,056-7,075. B&H, eBay blocked.",
-  "tip": "The standard M11 is no longer sold new, so buy used (from about $6,400) or step up to the M11-P at $10,400 new.",
-  "checked": "2026-12-01",
+  "notes": "New stock discontinued: Adorama says no longer available; Leica USA lists only glossy black and M11-P/D. B&H blocked. KEH showed no per-grade prices. eBay not readable.",
+  "tip": "The standard black M11 is no longer sold new in the US, so used is the realistic route; the M11-P is the current new option.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -824,6 +852,10 @@
    {
     "d": "2026-12-01",
     "used": 6419
+   },
+   {
+    "d": "2026-12-04",
+    "used": 6419
    }
   ]
  },
@@ -831,14 +863,15 @@
   "new": {
    "price": 2098,
    "seller": "Adorama",
-   "url": "https://www.adorama.com/ISOA7CM2S.html"
+   "url": "https://www.adorama.com/isoa7cm2b.html",
+   "stock": "Limited quantity"
   },
   "deal": {
    "price": 2098,
    "was": 2498,
-   "what": "$400 instant savings",
+   "what": "$400 off list price",
    "seller": "Adorama",
-   "url": "https://www.adorama.com/ISOA7CM2S.html"
+   "url": "https://www.adorama.com/isoa7cm2b.html"
   },
   "used": {
    "low": 1749,
@@ -846,18 +879,18 @@
    "seller": "MPB",
    "url": "https://mpb.com/en-us/product/sony-alpha-a7c-ii",
    "cond": "Good",
-   "n": 15
+   "n": 58
   },
   "ebay": {
-   "low": 1615,
-   "high": 2043,
-   "cond": "Pre-Owned",
-   "n": 5,
+   "low": 1529,
+   "high": 1700,
+   "cond": "Pre-owned",
+   "n": 4,
    "url": "https://www.ebay.com/shop/sony-a7c-ii-body?_nkw=sony+a7c+ii+body"
   },
-  "notes": "Deal is on silver; Adorama black $2,498. Sweetwater: $2,098, backordered, through 12/20/26. B&H blocked. MPB shows 49 units total. Sold: no data.",
-  "tip": "The $400 off deal seems to end Dec 20 and stock is tight; a like-new used body saves only about $190 more.",
-  "checked": "2026-12-01",
+  "notes": "B&H blocked; Sony store unreachable; Best Buy $2,098 too. Used/eBay include silver. No eBay sale in last 30 days confirmed; sold page blocked.",
+  "tip": "New is $400 off at $2,098, but plenty of used bodies sell for about $1,550 to $1,900, so used is the better value.",
+  "checked": "2026-12-04",
   "history": [
    {
     "d": "2026-10-17",
@@ -939,14 +972,20 @@
    },
    {
     "d": "2026-12-01",
+    "eb": 1615,
+    "new": 2098,
+    "used": 1749
+   },
+   {
+    "d": "2026-12-04",
     "new": 2098,
     "used": 1749,
-    "eb": 1615
+    "eb": 1529
    }
   ]
  },
  "_status": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-04",
   "summary": "9 of 9 cameras updated; deals on Sony RX1R III, Fujifilm X-E5, Sony A7C II.",
   "changes": []
  },
