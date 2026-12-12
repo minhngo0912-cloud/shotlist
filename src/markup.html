@@ -88,6 +88,15 @@
       <p class="msg" id="syncMsg" role="status"></p>
     </div>
   </details>
+  <p class="sh-l">Your keepers from the camera</p>
+  <details class="syncbox" id="exifbox">
+    <summary>Import the shots you kept, from the camera's files</summary>
+    <div class="syncbody">
+      <p class="msg">Pick the JPEGs or DNGs of the pictures you kept. The app reads each file's date, time and GPS position (the Q3 writes a position when Leica FOTOS has location on), matches it to a spot and an idea, and logs it as a keeper. Nothing leaves the phone: the files are read here and not uploaded or kept.</p>
+      <input type="file" id="exifFiles" multiple accept=".jpg,.jpeg,.dng,.JPG,.DNG,image/jpeg,image/x-adobe-dng">
+      <div id="exifOut" aria-live="polite"></div>
+    </div>
+  </details>
   <p class="sh-l">App health</p><details class="syncbox"><summary>Stalls and errors recorded on this device</summary><div class="syncbody" id="setHealth"></div></details>
   <p class="sh-l">About</p>
   <footer class="setabout">Subway photography is allowed by MTA rules without flash, tripods or lights. Diagrams are schematic. Place details were checked against published sources in October 2026; ideas and settings are starting points to test on the street. Saved and shot marks are kept in this browser on this device only. Lakes © OpenStreetMap contributors.</footer>

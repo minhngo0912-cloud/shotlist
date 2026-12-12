@@ -14,6 +14,37 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = sys.argv[sys.argv.index("--shots")+1] if "--shots" in sys.argv else None
 failures = []
 
+
+def _exif_files(outdir):
+    """Small JPEG and DNG-style TIFF files with EXIF date and GPS, for the camera import test."""
+    import struct
+    def tiff(entries_ifd0, exif, gps, le=True):
+        E='<' if le else '>'
+        def ifd(entries, start):
+            n=len(entries); body=b''; data=b''; dataoff=start+2+n*12+4
+            for tag,typ,vals in sorted(entries):
+                if typ==2: raw=vals.encode()+b'\0'; cnt=len(raw)
+                elif typ==3: raw=b''.join(struct.pack(E+'H',v) for v in vals); cnt=len(vals)
+                elif typ==4: raw=b''.join(struct.pack(E+'I',v) for v in vals); cnt=len(vals)
+                else: raw=b''.join(struct.pack(E+'II',a,b) for a,b in vals); cnt=len(vals)
+                if len(raw)<=4: body+=struct.pack(E+'HHI',tag,typ,cnt)+raw.ljust(4,b'\0')
+                else: body+=struct.pack(E+'HHI',tag,typ,cnt)+struct.pack(E+'I',dataoff+len(data)); data+=raw+(b'\0' if len(raw)%2 else b'')
+            return struct.pack(E+'H',n)+body+struct.pack(E+'I',0)+data
+        def build(exoff,gpoff): return ifd(entries_ifd0+[(0x8769,4,[exoff]),(0x8825,4,[gpoff])],8)
+        i0=build(0,0); exoff=8+len(i0); gpoff=exoff+len(ifd(exif,exoff)); i0=build(exoff,gpoff)
+        return (b'II*\0' if le else b'MM\0*')+struct.pack(E+'I',8)+i0+ifd(exif,exoff)+ifd(gps,gpoff)
+    def dms(v):
+        v=abs(v); d=int(v); m=int((v-d)*60); s=round(((v-d)*60-m)*60*1000); return [(d,1),(m,1),(s,1000)]
+    def mk(lat,lon,dt,le=True):
+        gps=[(0x0001,2,'N'),(0x0002,5,dms(lat)),(0x0003,2,'W'),(0x0004,5,dms(lon))] if lat is not None else []
+        return tiff([(0x0110,2,'LEICA Q3 43'),(0x0132,2,dt)],[(0x9003,2,dt),(0x8827,3,[800])],gps,le)
+    def jpeg(tb): app1=b'Exif\0\0'+tb; return b'\xff\xd8\xff\xe1'+struct.pack('>H',len(app1)+2)+app1+b'\xff\xd9'
+    os.makedirs(outdir, exist_ok=True)
+    open(os.path.join(outdir,'A.JPG'),'wb').write(jpeg(mk(40.77380,-73.97090,'2026:10:20 07:40:12')))
+    open(os.path.join(outdir,'B.DNG'),'wb').write(mk(40.71885,-73.99045,'2026:11:02 16:30:00',le=False))
+    open(os.path.join(outdir,'C.JPG'),'wb').write(jpeg(mk(None,None,'2026:11:02 17:10:00')))
+    return [os.path.join(outdir,f) for f in ('A.JPG','B.DNG','C.JPG')]
+
 def check(label, ok, detail=""):
     print(("  ok    " if ok else "  FAIL  ") + label + (("  " + str(detail)) if detail and not ok else ""))
     if not ok: failures.append(label)
@@ -1173,7 +1204,7 @@ def run(path, name):
         check("This weekend shows at the top of Events, and an event in it opens", has[0] and (not has[1] or (ui[0] and ui[1])), [has,ui])
         import json as _json
         pg.evaluate("ids=>{ window._docIds=ids; }", list(_json.load(open(os.path.join(ROOT,"events.json"))).keys()))
-        cr=pg.evaluate("""(()=>{ const today=evDay(new Date()), rows=eventRows(today), DOCIDS=window._docIds||[], ids=Object.keys(EV_CROWD), known=ids.filter(id=>EVENTS.some(e=>e.id===id)||EVENT_DOCS[id]||DOCIDS.includes(id));
+        cr=pg.evaluate("""(()=>{ const today=evDay(new Date()), rows=eventRows(today), DOCIDS=window._docIds||[], ids=Object.keys(EV_CROWD), known=ids.filter(id=>EVENTS.some(e=>e.id===id)||EVENT_DOCS[id]||DOCIDS.includes(id)||/^(bryant-park-tree|tree-arrival)$/.test(id));
           const tg=rows.find(r=>r.e.id==='thanksgiving'), ch=tg?evCrowdHtml(tg):'';
           EVENT_DOCS.tfb={name:"Test fair",type:"market",start:"2026-11-14",end:"2026-11-22",time:"11 am to 7 pm",lat:40.7527,lon:-73.9772}; EVENT_DOCS.tfb1={name:"Test one-day",type:"gathering",start:"2026-11-14",time:"11 am to 2 pm",lat:40.7527,lon:-73.9772};
           const t=[],pop=[],cc=[],code=[],tt=[]; for(let k=0;k<8;k++){ const dd=new Date(2026,10,14+k); for(let h=0;h<24;h++){ t.push(dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")+"T"+String(h).padStart(2,"0")+":00"); const rain=k<=1; pop.push(rain?80:5); cc.push(rain?100:10); code.push(rain?63:1); tt.push(8);} }
@@ -1200,6 +1231,48 @@ def run(path, name):
           const wasV=state.view; state.view='events'; render(); const n0=document.querySelectorAll('#events *').length, lazy=document.querySelectorAll('#events .event-body[data-lazy]').length, cards=document.querySelectorAll('#events details.event').length; evBodyFillAll(); const n1=document.querySelectorAll('#events *').length; state.view=wasV; render();
           return [bad, cached<0.5, lazy===cards&&cards>5, n1>n0*2]; })()""")
         check("Stability: the light day matches a minute scan on every month and is cached for a week of days; event bodies build only when opened", st==[0,True,True,True], st)
+        pg.clock.set_system_time("2026-12-20T15:00:00-05:00")
+        sn=pg.evaluate("""(()=>{ const now=new Date(), t=[],pop=[],cc=[],code=[],tt=[],mm=[]; for(let k=0;k<8;k++){ const dd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k); for(let h=0;h<24;h++){ t.push(dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")+"T"+String(h).padStart(2,"0")+":00"); const snow=k===1&&h>=15&&h<=23; pop.push(snow?90:5); cc.push(snow?100:30); code.push(snow?(h>=18&&h<=20?73:71):1); tt.push(snow?-2:-1); mm.push(snow?(h>=18&&h<=20?1.5:0.6):0);} }
+          const was=WEATHER.nyc; WEATHER.nyc={updated:new Date().toISOString(),temp_c:-1,condition_text:"Clear",hourly:{time:t,pop,mm,cc,code,t:tt}};
+          const S=snowForecast(now), h=snowDayHtml(now), A=shootAlerts().filter(a=>a.kind==="snow"||a.kind==="fresh"), d2=new Date(now.getFullYear(),now.getMonth(),now.getDate()+2,8), d1=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,19);
+          const g2=snowGround(d2)===true, op=ideaOpen(IDEAS.find(x=>x.id==='cpark-snow'),d2,undefined)&&ideaOpen(IDEAS.find(x=>x.id==='midtown-snow'),d1,'snow')&&!ideaOpen(IDEAS.find(x=>x.id==='cpark-snow'),now,undefined);
+          const none=(()=>{ WEATHER.nyc={updated:new Date().toISOString(),temp_c:5,condition_text:"Clear",hourly:{time:t,pop:pop.map(()=>5),mm:mm.map(()=>0),cc,code:code.map(()=>1),t:tt.map(()=>5)}}; return [snowForecast(now),snowDayHtml(now),snowGround(d2)]; })();
+          WEATHER.nyc=was;
+          return [S&&S.hours===9&&S.heavy&&S.inches===3&&!S.falling&&!S.over, /Snow tomorrow/.test(h)&&/clean window/i.test(h)&&/first light/.test(h)&&(h.match(/class="row"/g)||[]).length>=5, A.length===1&&A[0].kind==="snow"&&A[0].k===1,
+            g2, op, none[0]===null&&none[1]===""&&none[2]===false, IDEAS.filter(x=>AVAIL[x.id]&&/^snow/.test(AVAIL[x.id].wx)).length>=6]; })()""")
+        pg.clock.set_system_time("2026-10-11T15:00:00-04:00")
+        yr=pg.evaluate("""(()=>{ const keepLog=JSON.stringify(state.log), keepDone=[...state.done], keys=['am','mid','gold','night','rain'], ids=cityIdeas().slice(0,30).map(x=>x.id);
+          ids.forEach((id,i)=>{ state.log[id]=[]; for(let k=0;k<1+(i%3);k++){ const d=new Date(2026,(i*3+k)%12,1+(i*7)%27,9+(k*4)%12); state.log[id].push({t:+d,k:keys[(i+k)%5],s:'clear',r:i%4===0?'keep':i%7===0?'again':undefined}); } state.done.add(id); });
+          const S=yearStats(2026), h=yearReviewHtml(new Date(2026,11,20,10)), T=twelveGet(2027,false), T2=twelveGet(2027,false), mh=twelveMonthHtml(new Date(2027,2,5,10)), none=yearReviewHtml(new Date(2026,10,30,10));
+          const X=T.ids.map(id=>IDEAS.find(z=>z.id===id)), ok12=X.every((x,m)=>x&&!keepDone.includes(x.id)&&!ids.includes(x.id)&&(!x.m||x.m.includes(m+1))), places=new Set(X.map(x=>x&&x.p)).size;
+          state.log=JSON.parse(keepLog); state.done=new Set(keepDone); localStorage.removeItem('shotlist.twelve');
+          return [S.frames===ids.reduce((a,id,i)=>a+1+(i%3),0)&&S.ideas===30&&S.keep>0, /2026 in pictures/.test(h)&&/Keepers/.test(h)&&/Twelve for 2027/.test(h)&&(h.match(/<li/g)||[]).length===12, ok12&&places>=8, JSON.stringify(T.ids)===JSON.stringify(T2.ids), /Twelve for 2027 · March/.test(mh), none==="", reviewYear(new Date(2027,0,15))===2026&&reviewYear(new Date(2027,0,16))===null]; })()""")
+        check("Year in pictures: the year's stats, keepers and try-agains from the log, twelve for next year picked in season and kept, and the month's pick the rest of the year", yr==[True]*7, yr)
+        import tempfile as _tf
+        exf=_exif_files(os.path.join(_tf.gettempdir(),"shotlist-exif"))
+        pg.evaluate("(()=>{ window._keepLog=JSON.stringify(state.log); window._keepDone=[...state.done]; renderSettings(); sheetOpen('setSheet'); document.getElementById('exifbox').open=true; })()")
+        pg.set_input_files("#exifFiles", exf); pg.wait_for_timeout(900)
+        ex=pg.evaluate("""(()=>{ const R=EXIF_ROWS.map(r=>[r.name,r.E.err||null,r.E.when&&r.E.when.getHours(),r.E.lat,r.M.kind,r.M.id,r.use]); document.getElementById('exifAdd').click();
+          const a=state.log['cpark-place']||[], b=state.log['les-place']||[], msg=document.getElementById('exifMsg').textContent, ca=a.find(e=>e.src==='cam'), cb=b.find(e=>e.src==='cam');
+          const out=[R, !!ca&&ca.r==='keep'&&ca.k==='am'&&ca.p&&Math.abs(ca.p[0]-40.7738)<1e-3, !!cb&&cb.r==='keep'&&cb.k==='gold', /2 logged as keepers/.test(msg)];
+          state.log=JSON.parse(window._keepLog); state.done=new Set(window._keepDone); saveLog(); sheetClose&&sheetClose('setSheet'); return out; })()""")
+        wl=pg.evaluate("""(()=>{ const was=state.view; state.view='learn'; render(); openLearn('winter'); const w=document.querySelector('#learn .wint'), rows=[...(w?w.querySelectorAll('tbody tr'):[])].map(r=>[...r.children].map(c=>c.textContent));
+          const dec=rows.find(r=>r[0]==='Dec 21'), jun=rows.find(r=>r[0]==='Jun 21'); state.view=was; render();
+          return [!!w, rows.length===6, dec&&/^2[5-7]°/.test(dec[1])&&/^(2\.[0-2])×/.test(dec[2])&&/pm \(\d+°\)/.test(dec[3])&&/^4:3\d pm$/.test(dec[4]), jun&&/^7[2-4]°/.test(jun[1]), LEARN.some(l=>l.id==='winter'&&l.points.length>=6), LEARN_GROUPS[0][2].includes('winter')]; })()""")
+        tr=pg.evaluate("""(async()=>{ const out={}, wasV=state.view; out.opt=[...document.querySelectorAll('#city option')].map(o=>o.value); travelOpen(); out.chips=document.querySelectorAll('#travelBody [data-trcity]').length;
+          [...document.querySelectorAll('#travelBody [data-trcity]')].find(b=>b.textContent==='Hanoi').click(); await new Promise(r=>setTimeout(r,250));
+          out.city=state.city; out.ideas=cityIdeas().length; out.allHaveTables=cityIdeas().every(x=>WORKX[x.id]&&COMPOSE[x.id]&&STANCE_OF[x.id]&&PLACES[x.p]&&PLACES[x.p].city===state.city);
+          const errs=[]; window.addEventListener('error',e=>errs.push(e.message)); for(const v of ['today','browse','map','events','learn','plan','shoot']){ state.view=v; render(); await new Promise(r=>setTimeout(r,80)); }
+          state.view='map'; render(); await new Promise(r=>setTimeout(r,120)); const tm=document.querySelector('#map .trmap'); out.trmap=!!tm&&/Hanoi/.test(tm.innerText)&&(tm.querySelectorAll('.trwin li').length>=2)&&/own time/.test(tm.innerText);
+          state.view='events'; render(); out.evnote=/New York only/.test(document.getElementById('events').innerText);
+          out.stored=JSON.parse(localStorage.getItem('shotlist.travel')); out.errs=errs;
+          document.querySelector('[data-trback]').click(); await new Promise(r=>setTimeout(r,150)); out.back=[state.city,cityIdeas().length>100,localStorage.getItem('shotlist.travel')]; state.view=wasV; render();
+          return out; })()""")
+        check("No screen failed to draw during the run so far", pg.evaluate("!document.getElementById('brokenBar')&&!healthList().some(x=>x.k==='error')"), pg.evaluate("healthList().filter(x=>x.k==='error').map(x=>x.m)"))
+        check("Away from New York: a travel city with its own light, a light panel in the city's time instead of the map, twelve street ideas that work anywhere, every view renders without errors, and Back to New York restores everything", tr["opt"]==["nyc","__travel"] and tr["chips"]>=50 and tr["city"]=="tr-hanoi" and tr["ideas"]==12 and tr["allHaveTables"] and tr["trmap"] and tr["evnote"] and tr["stored"]["tz"]=="Asia/Ho_Chi_Minh" and not tr["errs"] and tr["back"][0]=="nyc" and tr["back"][1] and tr["back"][2]=="null", tr)
+        check("Learn: the winter light lesson, with the season's sun heights, shadow lengths, down-the-avenue times and blue hours worked out from the sun formulas", wl==[True]*6, wl)
+        check("Camera import: EXIF date, time and GPS read from a JPEG and a big-endian DNG on the device, matched to the spot's idea, logged as keepers; a file without GPS is left out", ex[0][0][4]=="spot" and ex[0][0][5]=="cpark-place" and ex[0][1][4]=="spot" and ex[0][1][5]=="les-place" and ex[0][2][4]=="none" and ex[0][2][6] is False and ex[1] and ex[2] and ex[3], ex)
+        check("Snow day: the spell in the forecast, the Today card with falling and clean-window ideas, the alert, and ideas that need fresh snow on the ground", sn==[True]*7, sn)
         check("Today: go now or wait from the forecast, last time in this light from the log, last chance for ideas ending with the month, and a countdown to the next window", t4==[True]*10, t4)
         idq=pg.evaluate("""(()=>{ const X=id=>IDEAS.find(x=>x.id===id), nw=['midtown-saksshow','gct-parkave','midtown-ornaments','midtown-menorah','chelsea-vessel','wsp-tree','subway-nostalgia','cpark-midnight','soho-silhouette','midtown-bus','bushwick-bodega','jh-laundromat'];
           const hk=[hanukkahOn(new Date(2026,11,4,18)), hanukkahOn(new Date(2026,11,11,18)), hanukkahOn(new Date(2026,11,12,18)), hanukkahOn(new Date(2027,11,24,18))];

@@ -1791,3 +1791,24 @@ body.onmap #map:not(.full) .mguide{top:calc(max(10px,env(safe-area-inset-top,0px
 .hl.lv2{background:rgba(217,83,79,.14);border-left-color:#d9534f} .hli{flex:none}
 .tnow .hl{color:#fff;background:rgba(255,200,80,.16)} .tnow .hl.lv2{background:rgba(255,110,100,.2)}
 .hlnote{margin:4px 0 8px} .hl.park.lv2{background:rgba(217,83,79,.16)}
+/* Today: snow day */
+.tsnow .snowspell{margin:2px 0 6px;font-weight:600} .tcard .snowh{margin:8px 0 2px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.tsnow .snowset{margin-top:8px}
+/* Today: year in pictures and the twelve */
+.ystats{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:4px 0 8px}
+.yst{border:1px solid var(--line,rgba(127,127,127,.25));border-radius:10px;padding:7px 6px;text-align:center} .yst b{display:block;font-size:1.25rem;line-height:1.1} .yst span{font-size:.72rem;opacity:.75}
+.ytwelve{list-style:none;margin:4px 0 8px;padding:0} .ytwelve li{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line,rgba(127,127,127,.18))} .ytwelve li:first-child{border-top:0}
+.ytwelve .ymn{font-size:.74rem;font-weight:800;opacity:.7} .ytwelve .ymt{display:block;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;cursor:pointer} .ytwelve .ymt span{display:block;font-weight:400;font-size:.78rem;opacity:.7}
+.ytwelve li.shot .ymt{color:#1e9e48} .ytwelve li.cur .ymn{color:#e0a100;opacity:1}
+/* Settings: import keepers from the camera */
+#exifFiles{display:block;margin:6px 0 8px;max-width:100%}
+.exlist{list-style:none;margin:0 0 8px;padding:0} .exlist li{padding:6px 0;border-top:1px solid var(--line,rgba(127,127,127,.2));font-size:.88rem} .exlist li:first-child{border-top:0} .exlist li.off{opacity:.6}
+.exlist .exw,.exlist .exm{display:block;font-size:.8rem;opacity:.8;margin-top:1px} .exlist select{max-width:100%;font:inherit;margin-top:2px}
+/* Learn: winter light */
+.wint .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0} .wintt{border-collapse:collapse;font-size:.82rem;min-width:520px} .wintt th,.wintt td{padding:5px 8px;border-bottom:1px solid var(--line,rgba(127,127,127,.25));text-align:left;white-space:nowrap} .wintt th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.wintt tr:first-child td{font-weight:700}
+/* Away from New York */
+.travelq{display:flex;gap:6px;margin:4px 0 8px} .travelq input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;background:transparent;color:inherit}
+.travellist{display:flex;flex-wrap:wrap;gap:6px}
+#map.travel > :not(#trmap){display:none} .trmap{position:absolute;inset:0;overflow:auto;padding:14px 14px 90px;color:var(--fg);background:var(--bg);z-index:5} .trmap .tlabel{margin-top:0}
+.trwin{list-style:none;margin:8px 0;padding:0} .trwin li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line,rgba(127,127,127,.2))} .trwin li:first-child{border-top:0} .trwin li.gold b{color:#b07a00} .trwin li.blue b{color:#4b6fd6}
