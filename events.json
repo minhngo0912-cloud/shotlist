@@ -1,38 +1,19 @@
 {
- "_fixtures": {
-  "checked": "2026-11-02",
-  "games": [
-   {
-    "at": "2026-11-02T19:30",
-    "opp": "Nets",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-11-04T19:30",
-    "opp": "Bulls",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-11-04T19:30",
-    "opp": "Hornets",
-    "team": "nets"
-   },
-   {
-    "at": "2026-11-10T19:30",
-    "opp": "Bucks",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-11-11T19:00",
-    "opp": "Cavaliers",
-    "team": "knicks"
-   }
-  ],
-  "source": "league schedules via the sports data tool (not available this run; kept earlier future games)"
- },
- "_status": {
-  "checked": "2026-11-03",
-  "summary": "Checked the next six weeks against current sources (Veterans Day, Thanksgiving, tree, SantaCon, Harlem Holiday Lights) and added the holiday season: the tree's arrival, Saks, Bergdorf and Macy's windows, the Union Square, Columbus Circle and Grand Central markets, Bryant Park's tree, both Hanukkah menorahs, the Park Avenue and Washington Square trees, the Nostalgia Train, Hudson Yards, the Sixth Avenue ornaments, Lightscape, the Bronx Zoo lights and New Year's Eve. Entries marked approx follow last year's pattern."
+ "bdc-harvey-wang": {
+  "checked": "2026-11-16",
+  "city": "nyc",
+  "end": "2027-01-10",
+  "ideas": [],
+  "lat": 40.8187,
+  "lon": -73.9176,
+  "map": "Bronx Documentary Center Annex, 364 E 151st St, Bronx, NY",
+  "name": "Wang's World: Photographs and Films of Harvey Wang, Bronx Documentary Center",
+  "source": "https://www.eventbrite.com/e/2001247633544",
+  "spot": "Check the Bronx Documentary Center's site for gallery hours before going; the annex is a short walk from the main center at 614 Courtlandt Av.",
+  "start": "2026-11-13",
+  "type": "photoshow",
+  "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
+  "why": "An exhibition of Harvey Wang's photographs and films, decades of documentary work on New York people and their trades."
  },
  "bergdorf-windows": {
   "approx": true,
@@ -72,8 +53,38 @@
   "why": "Hand-built tableaux, the most elaborate windows on Fifth Avenue; after dark the reflections of passers-by lie over the scenes."
  },
  "bronx-zoo-lights": {
-  "checked": "2026-11-03",
+  "checked": "2026-11-09",
   "city": "nyc",
+  "dates": [
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "2027-01-02",
+   "2027-01-03"
+  ],
   "end": "2027-01-03",
   "ideas": [
    {
@@ -99,48 +110,63 @@
   "lon": -73.877,
   "map": "Bronx Zoo, Bronx, NY",
   "name": "Bronx Zoo Holiday Lights",
-  "source": "https://resident.com/new-york/2026/10/28/nycs-holiday-season-begins-with-these-15-things-to-do-in-november-2026",
+  "source": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/26540/Bronx-Zoo-Expands-2026-27-Holiday-Lights-Festival-with-New-Nighttime-Access-to-Childrens-Zoo-and-Select-Animal-Exhibits.aspx",
   "spot": "Arrive at 4:30 pm for blue hour on the trails before the crowd builds.",
   "start": "2026-11-21",
-  "time": "Tickets from 1 pm; the lantern trails open at 4:30 pm",
+  "time": "Select evenings; lights and lantern trails on at 4:30 pm, last entry 8 pm; ticketed (tickets include zoo entry from 1 pm)",
   "type": "light",
   "where": "Bronx Zoo, Bronx River or Southern Blvd gates",
   "why": "Giant animal lanterns along wooded paths."
  },
- "bryant-park-tree": {
-  "checked": "2026-11-03",
+ "brooklyn-flea-dumbo-holiday": {
+  "checked": "2026-12-07",
   "city": "nyc",
+  "dates": [
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "end": "2026-12-20",
   "ideas": [
    {
     "intent": "place",
-    "recipe": "night",
-    "text": "The lit tree above the skaters with the towers behind.",
-    "title": "Tree over the rink"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "A slow shutter on the skaters circling under the tree.",
-    "title": "Skaters round the tree"
+    "recipe": "deep",
+    "text": "Wide frame of the stalls and shoppers with the stone archway and bridge steel overhead.",
+    "title": "Under the arch"
    },
    {
     "intent": "moment",
     "recipe": "zone",
-    "text": "Faces in the crowd at the moment the tree lights.",
-    "title": "The switch-on"
+    "text": "A dealer and buyer mid-negotiation over a vintage piece, caught at the handshake or the shrug.",
+    "title": "The haggle"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close-up of an odd object on a table, such as old cameras, signs or toys, with a hand reaching in.",
+    "title": "Strange wares"
    }
   ],
-  "lat": 40.7536,
-  "lon": -73.9832,
-  "map": "Bryant Park, New York, NY",
-  "name": "Bryant Park tree lighting",
-  "source": "https://secretnyc.co/?p=412551",
-  "spot": "The terrace on the library side looks down over the rink to the tree. Come for blue hour, a little after 4:30 pm.",
-  "start": "2026-12-01",
-  "time": "5:30 pm",
-  "type": "light",
-  "where": "Bryant Park, by the rink",
-  "why": "The Winter Village tree switched on over the rink, with skaters and the lit towers of Midtown round it."
+  "lat": 40.7034,
+  "lon": -73.9886,
+  "map": "Manhattan Bridge Archway, 80 Pearl St, Brooklyn, NY",
+  "name": "Brooklyn Flea holiday market under the Manhattan Bridge archway",
+  "source": "https://www.brooklynflea.com/Locations",
+  "spot": "Stand at the Pearl Street mouth of the archway and shoot inward so the arch frames the crowd; afternoon light rakes in from Water Street. Busiest from noon to 3 pm.",
+  "start": "2026-11-14",
+  "time": "Sat and Sun 10 am to 5 pm; free entry",
+  "type": "market",
+  "where": "Dumbo Archway, 80 Pearl St, under the Manhattan Bridge",
+  "why": "Vintage stalls, shoppers and dealers packed under a stone archway, with cobblestones and the bridge overhead framing every scene."
  },
  "bryant-park-winter-village": {
   "checked": "2026-11-02",
@@ -178,42 +204,111 @@
   "where": "Bryant Park, 40 St to 42 St between Fifth and Sixth Av",
   "why": "The rink and glass market stalls put skaters, shoppers and office workers in one small lit space surrounded by towers."
  },
- "columbus-circle-market": {
-  "approx": true,
-  "checked": "2026-11-03",
+ "columbus-circle-holiday-market": {
+  "checked": "2026-11-16",
   "city": "nyc",
   "end": "2026-12-31",
   "ideas": [
    {
-    "intent": "place",
+    "intent": "mood",
     "recipe": "night",
-    "text": "The market following the park wall, the monument lit above.",
-    "title": "The curve of stalls"
+    "text": "A shopper's face lit by a stall's warm bulbs against the blue sky over the park.",
+    "title": "Stall glow at dusk"
+   },
+   {
+    "intent": "place",
+    "recipe": "deep",
+    "text": "The row of stalls with the Maine Monument and the park's bare trees behind, framed wide.",
+    "title": "Market and monument"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close in on ornaments, gloves and hand-lettered price signs on the counters.",
+    "title": "Handmade details"
+   }
+  ],
+  "lat": 40.7678,
+  "lon": -73.9813,
+  "map": "Merchants' Gate, Columbus Circle & Central Park South, New York, NY",
+  "name": "Columbus Circle Holiday Market",
+  "source": "https://www.timeout.com/newyork/shopping/holiday-markets-in-new-york-city",
+  "spot": "Work the lanes between stalls at dusk when the string lights come on; step back to the circle's fountain rim for wide views with traffic and the monument.",
+  "start": "2026-12-01",
+  "time": "Mon to Thu 11 am to 7 pm; Fri to Sun 10 am to 8 pm",
+  "type": "market",
+  "where": "Columbus Circle, in front of Central Park's Merchants' Gate",
+  "why": "Red-roofed stalls packed along the park edge, with the Maine Monument, Central Park trees and the Time Warner towers behind them."
+ },
+ "coney-polar-plunge": {
+  "checked": "2026-11-23",
+  "city": "nyc",
+  "ideas": [
+   {
+    "intent": "energy",
+    "recipe": "freeze",
+    "text": "A wall of plungers sprinting into the surf, shot from the waterline as the first wave hits them.",
+    "title": "The charge"
+   },
+   {
+    "intent": "moment",
+    "recipe": "shallow",
+    "text": "One soaked swimmer walking back up the sand, face mid-gasp, with the crowd soft behind.",
+    "title": "Coming out"
+   },
+   {
+    "intent": "place",
+    "recipe": "deep",
+    "text": "The packed beach, the ocean and the Parachute Jump in one wide frame from the boardwalk rail.",
+    "title": "From the boardwalk"
+   }
+  ],
+  "lat": 40.5727,
+  "lon": -73.9812,
+  "map": "Coney Island Boardwalk & Stillwell Ave, Brooklyn, NY",
+  "name": "Coney Island New Year's Day Polar Bear Plunge",
+  "source": "https://runsignup.com/Race/Info/NY/Brooklyn/ConeyIslandPolarBearPlunge",
+  "spot": "Stand on the boardwalk railing at Stillwell Av before 11 am for an elevated view of the crowd, or go down to the waterline for faces as people come out of the surf.",
+  "start": "2027-01-01",
+  "time": "11 am to 1:30 pm; free to watch, plunger registration is free",
+  "type": "gathering",
+  "where": "Coney Island Beach at Stillwell Av",
+  "why": "Thousands of people in costumes and swimsuits run into the Atlantic in midwinter, with raw reactions as they hit the water and come back out."
+ },
+ "fifth-ave-open-streets": {
+  "checked": "2026-12-07",
+  "city": "nyc",
+  "ideas": [
+   {
+    "intent": "place",
+    "recipe": "deep",
+    "text": "A wide view down the carless avenue packed with walkers and holiday facades.",
+    "title": "Avenue of people"
    },
    {
     "intent": "moment",
     "recipe": "zone",
-    "text": "Hands round a steaming cup at a stall counter.",
-    "title": "Hot drinks"
+    "text": "Pre-focus on the St. Patrick's steps and wait for someone to stop in the gap of the crowd.",
+    "title": "Cathedral steps"
    },
    {
     "intent": "mood",
-    "recipe": "silhouette",
-    "text": "A shopper in silhouette against a brightly lit stall.",
-    "title": "Against the lights"
+    "recipe": "night",
+    "text": "Catch the Saks facade and street lamps coming on above the dark crowd.",
+    "title": "Blue hour lights"
    }
   ],
-  "lat": 40.7681,
-  "lon": -73.9812,
-  "map": "Columbus Circle Holiday Market, New York, NY",
-  "name": "Columbus Circle Holiday Market",
-  "source": "https://www.westsiderag.com/2025/12/03/uws-largest-holiday-market-opens-for-the-season-at-columbus-circle",
-  "spot": "From the circle itself at blue hour, looking back at the curve of lit stalls and the park.",
-  "start": "2026-12-01",
-  "time": "11 am to 7 pm, to 8 pm Fridays and Saturdays, closed Christmas Day (2025 hours)",
-  "type": "market",
-  "where": "Columbus Circle, at the park entrance",
-  "why": "Stalls curving along the park wall, with the Maine Monument and the towers of Columbus Circle lit behind."
+  "lat": 40.7589,
+  "lon": -73.9773,
+  "map": "5th Ave & W 50th St, New York, NY",
+  "name": "Fifth Avenue holiday Open Streets",
+  "source": "https://nyc.streetsblog.org/2026/12/02/fifth-avenue-holiday-open-street-returns-for-only-six-hours",
+  "spot": "Stand in the roadway at 50 St facing south to fill the frame with people and the decorated facades; the light goes blue from about 4:15 pm.",
+  "start": "2026-12-13",
+  "time": "Sunday noon to 6 pm",
+  "type": "gathering",
+  "where": "Fifth Av, 48 St to 57 St, around Rockefeller Center and St. Patrick's Cathedral",
+  "why": "Fifth Avenue closed to cars and filled curb to curb with holiday crowds, between the cathedral, Saks and the Rockefeller tree."
  },
  "grand-central-fair": {
   "checked": "2026-11-03",
@@ -251,41 +346,6 @@
   "where": "Vanderbilt Hall, Grand Central Terminal",
   "why": "Indoors, under the chandeliers of Vanderbilt Hall, next to the Main Concourse: the wet-day option."
  },
- "harlem-holiday-lights": {
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "night",
-    "text": "Frame a lit float passing under the Apollo marquee with the crowd along the kerb.",
-    "title": "Floats at the Apollo"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "Watch the crowd's faces as a float lights them up when it passes.",
-    "title": "Lit faces"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "Use a slow shutter so the float lights streak while the people watching stay still.",
-    "title": "Light trails"
-   }
-  ],
-  "lat": 40.8093,
-  "lon": -73.948,
-  "map": "W 125th St & Adam Clayton Powell Jr Blvd, New York, NY",
-  "name": "Harlem Holiday Lights",
-  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
-  "spot": "Stand at 125 St and Adam Clayton Powell Jr Blvd near the Apollo. The start time is not yet published, so check closer to the date.",
-  "start": "2026-11-17",
-  "time": "About 6 pm (the 2025 start time; the 2026 time is not yet published)",
-  "type": "parade",
-  "where": "125th Street, from Broadway heading east",
-  "why": "A parade of more than 20 lit floats along 125th Street, the city's only parade of lights, with the season's lights switched on along the street."
- },
  "hudson-yards-lights": {
   "checked": "2026-11-03",
   "city": "nyc",
@@ -322,40 +382,41 @@
   "where": "Hudson Yards Public Square, 33 St at Tenth Av",
   "why": "The Vessel's honeycomb lit against the glass towers, and lit tunnels across the plaza: strong geometry for night street work."
  },
- "icp-cameras-and-coffee-november": {
-  "checked": "2026-11-02",
+ "leica-asnin-act-one": {
+  "checked": "2026-11-30",
   "city": "nyc",
   "ideas": [],
-  "lat": 40.7184,
-  "lon": -73.9896,
-  "map": "International Center of Photography, 84 Ludlow St, New York, NY",
-  "name": "Cameras and Coffee: Sony sensor cleaning meet-up at ICP",
-  "source": "https://www.icp.org/index%2Ephp/events/cameras-and-coffee-sony-sensor-cleaning-and-icps-open-education-showcase-community-meet",
-  "spot": "RSVP on the ICP page. The sensor cleaning is run with Sony, so check with K&M before bringing a Leica. Gallery entry is a separate ticket.",
-  "start": "2026-11-14",
-  "time": "11 am to 1 pm; free with RSVP. Sensor cleaning drop-off at K&M, 54 Orchard St, 10:15 to 11 am",
-  "type": "camera",
-  "where": "ICP Cafe, 84 Ludlow St, Lower East Side",
-  "why": "A monthly meet-up for photographers and camera owners with ICP faculty and Sony's Tony Gale, plus a sensor cleaning drop-off at K&M around the corner."
- },
- "icp-gerald-cyrus-uptown-odyssey": {
-  "checked": "2026-11-02",
-  "city": "nyc",
-  "ideas": [],
-  "lat": 40.7184,
-  "lon": -73.9896,
-  "map": "International Center of Photography, 84 Ludlow St, New York, NY",
-  "name": "Gerald Cyrus: Uptown Odyssey book event at ICP",
-  "source": "https://www.icp.org/events/book-event-gerald-cyrus-uptown-odyssey",
-  "spot": "Book through the Get Tickets link on the ICP page; seats are limited and the $5 ticket does not include the galleries.",
-  "start": "2026-11-04",
-  "time": "6:30 pm to 8 pm; $5 in person (no gallery access), also online",
+  "lat": 40.7403,
+  "lon": -74.0068,
+  "map": "Leica Store and Gallery New York, 406 W 13th St, New York, NY",
+  "name": "Marc Asnin: Act One, talk and signing at Leica Store New York",
+  "source": "https://www.eventbrite.com/e/marc-asnin-act-one-a-century-in-the-making-tickets-2005293177876",
+  "spot": "Seating is limited and first-come, first-served even with a reservation; it starts promptly at 11 am.",
+  "start": "2026-12-12",
+  "time": "11 am to 12:30 pm; reserve on Eventbrite, no price listed",
   "type": "photoshow",
-  "where": "ICP Library, 84 Ludlow St, Lower East Side",
-  "why": "Gerald Cyrus talks with Gioncarlo Valentine about his book of 1990s black-and-white Harlem photographs: street scenes, families, storefronts, the subway and jazz clubs."
+  "where": "Leica Store and Gallery, 406 W 13 St, Meatpacking District",
+  "why": "Documentary photographer Marc Asnin talks about Act One, a 703-page survey of the first 25 years of this century by more than 100 photographers, then signs copies."
+ },
+ "leica-trade-in-dec": {
+  "checked": "2026-11-30",
+  "city": "nyc",
+  "end": "2026-12-20",
+  "ideas": [],
+  "lat": 40.7403,
+  "lon": -74.0068,
+  "map": "Leica Store and Gallery New York, 406 W 13th St, New York, NY",
+  "name": "Leica trade-in weekend, Leica Store New York",
+  "source": "https://www.eventbrite.com/e/trade-in-any-camera-trade-up-to-a-leica-at-leica-store-ny-tickets-2000659275750",
+  "spot": "The voucher must be used the same day on an item of equal or greater value; registration is on Eventbrite, walk-ins are first-come, first-served.",
+  "start": "2026-12-19",
+  "time": "Sat 10 am to 5:30 pm, Sun noon to 4:30 pm; walk-ins welcome",
+  "type": "camera",
+  "where": "Leica Store and Gallery, 406 W 13 St, Meatpacking District",
+  "why": "Bring any brand of camera or lens in clean working condition for an on-the-spot trade-in offer toward an in-stock Leica."
  },
  "lightscape-bbg": {
-  "checked": "2026-11-03",
+  "checked": "2026-11-09",
   "city": "nyc",
   "end": "2027-01-03",
   "ideas": [
@@ -382,13 +443,61 @@
   "lon": -73.9624,
   "map": "Brooklyn Botanic Garden, 990 Washington Ave, Brooklyn, NY",
   "name": "Lightscape at Brooklyn Botanic Garden",
-  "source": "https://resident.com/new-york/2026/10/28/nycs-holiday-season-begins-with-these-15-things-to-do-in-november-2026",
+  "source": "https://www.broadwayworld.com/brooklyn/article/Photos-LIGHTSCAPE-to-Return-to-Brooklyn-Botanic-Garden-20261021",
   "spot": "Book the first entry slot of the evening for room on the paths.",
   "start": "2026-11-20",
-  "time": "Select evenings, ticketed with timed entry",
+  "time": "Evenings, ticketed with timed entry: adults $29 value nights, $39 off-peak, $44 peak; book at bbg.org/lightscape",
   "type": "light",
   "where": "Brooklyn Botanic Garden, 990 Washington Av",
   "why": "A walk-through trail of light installations in the trees and over the water."
+ },
+ "lunar": {
+  "checked": "2026-12-07",
+  "city": "nyc",
+  "dates": [
+   "2027-02-06",
+   "2027-02-21"
+  ],
+  "end": "2027-02-21",
+  "source": "https://www.nyctourism.com/events/lunar-new-year-parade-festival",
+  "start": "2027-02-06",
+  "where": "Firecracker ceremony in Sara D. Roosevelt Park (Feb 6); parade from Mott St at Hester St, down Mott, east on East Broadway, up Forsyth to Grand St (Feb 21)"
+ },
+ "macys-holiday-square": {
+  "checked": "2026-11-09",
+  "city": "nyc",
+  "end": "2027-01-02",
+  "ideas": [
+   {
+    "intent": "mood",
+    "recipe": "night",
+    "text": "A shopper's face lit by a stall's string lights while the crowd blurs dark behind.",
+    "title": "Booth glow"
+   },
+   {
+    "intent": "energy",
+    "recipe": "drag",
+    "text": "Slow the shutter on the stream of shoppers between the stalls with the booths held sharp.",
+    "title": "Broadway rush"
+   },
+   {
+    "intent": "moment",
+    "recipe": "zone",
+    "text": "Pre-focus on the Macy's windows and wait for a child pressed to the glass.",
+    "title": "Window gazers"
+   }
+  ],
+  "lat": 40.7502,
+  "lon": -73.9878,
+  "map": "Broadway & W 34th St, New York, NY",
+  "name": "Macy's Holiday Square market, Herald Square",
+  "source": "https://www.timeout.com/newyork/shopping/holiday-markets-in-new-york-city",
+  "spot": "Stand at Broadway and 34 St where the stalls meet Macy's windows; come after 4:30 pm when the booth lights and windows glow against the dusk.",
+  "start": "2026-12-03",
+  "time": "Mon to Sat 11 am to 8 pm, Sun 11 am to 7 pm; free entry",
+  "type": "market",
+  "where": "Broadway, 32 St to 36 St, Herald Square",
+  "why": "A street market on Broadway beside Macy's windows, packed with shoppers, steam from food stalls and lit booths after dark."
  },
  "macys-windows": {
   "approx": true,
@@ -428,78 +537,93 @@
   "why": "Animated windows playing in sequence along Broadway, with Herald Square's crowds and yellow cabs reflected in the glass. In the parade's 100th year Macy's has promised special windows."
  },
  "menorah-brooklyn": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-11-16",
   "city": "nyc",
-  "end": "2026-12-11",
+  "end": "2026-12-12",
   "ideas": [
    {
     "intent": "place",
     "recipe": "night",
-    "text": "The lit menorah with the floodlit arch behind.",
-    "title": "Menorah and the arch"
+    "text": "The lit menorah in front of the floodlit Soldiers' and Sailors' Arch.",
+    "title": "Arch and menorah"
    },
    {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "The circle of dancers on the first night.",
-    "title": "Dancing"
+    "intent": "energy",
+    "recipe": "drag",
+    "text": "People dancing in a circle on the plaza after the lighting.",
+    "title": "Dancing crowd"
    },
    {
-    "intent": "mood",
-    "recipe": "night",
-    "text": "A face lit by a hand-held candle in the crowd.",
-    "title": "Candle faces"
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close on a small menorah strapped to a car roof as it rounds the plaza.",
+    "title": "Car menorahs"
    }
   ],
-  "lat": 40.6741,
+  "lat": 40.6743,
   "lon": -73.9702,
-  "map": "Grand Army Plaza, Brooklyn, NY",
-  "name": "Hanukkah menorah lighting, Grand Army Plaza, Brooklyn",
-  "source": "https://prospectpark.org/event/grand-army-plaza-menorah-lighting-2/2024-12-26",
-  "spot": "Stand on the park side so the arch is behind the menorah. The first night, Friday Dec 4, is the busiest.",
+  "map": "Grand Army Plaza, Flatbush Ave & Plaza St, Brooklyn, NY",
+  "name": "Largest menorah lighting, Brooklyn",
+  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
+  "spot": "Stand on the plaza's north side looking toward the arch so the menorah and the arch line up.",
   "start": "2026-12-04",
-  "time": "Nightly through Hanukkah, Dec 4 to 11. In 2024: weeknights 6 pm, Friday about 3:30 pm, Saturday about 7:15 pm, Sunday 5 pm, with a concert from 4 pm on the first night; 2026 times are not yet published",
-  "type": "holiday",
-  "where": "Grand Army Plaza, Brooklyn, by the arch",
-  "why": "The menorah with the floodlit Soldiers' and Sailors' Arch behind; the first night has a crowd and live music."
+  "time": "At sundown each night of Hanukkah; times vary by night",
+  "type": "cultural",
+  "where": "Grand Army Plaza, Prospect Heights",
+  "why": "Nightly lightings in front of the Soldiers' and Sailors' Arch draw families, music and, some nights, latkes and a car menorah parade."
  },
  "menorah-manhattan": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-11-16",
   "city": "nyc",
-  "end": "2026-12-11",
+  "end": "2026-12-12",
   "ideas": [
    {
     "intent": "moment",
-    "recipe": "zone",
-    "text": "The rabbi in the crane basket at the moment a light catches.",
-    "title": "Lit from the crane"
+    "recipe": "night",
+    "text": "The lift at the top of the menorah as the new flame goes on.",
+    "title": "The lighting"
    },
    {
     "intent": "place",
-    "recipe": "night",
-    "text": "The lit menorah against the hotel at blue hour.",
-    "title": "Menorah and the Plaza"
+    "recipe": "deep",
+    "text": "The full menorah with the Plaza Hotel facade and Fifth Avenue traffic around it.",
+    "title": "Menorah and Plaza"
    },
    {
     "intent": "mood",
-    "recipe": "silhouette",
-    "text": "The crowd in silhouette against the lit menorah.",
-    "title": "The crowd below"
+    "recipe": "shallow",
+    "text": "Upturned faces lit by the flames and camera phones.",
+    "title": "Faces in the crowd"
    }
   ],
-  "lat": 40.7645,
-  "lon": -73.9727,
+  "lat": 40.7644,
+  "lon": -73.9734,
   "map": "Grand Army Plaza, 5th Ave & E 59th St, New York, NY",
-  "name": "Hanukkah menorah lighting, Fifth Av at 59 St",
-  "source": "https://www.hebcal.com/holidays/hanukkah-2026",
-  "spot": "From the park side of Fifth Avenue so the Plaza Hotel stands behind the menorah. The Friday lightings are early, before sunset, in daylight.",
+  "name": "World's largest menorah lighting, Manhattan",
+  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
+  "spot": "Arrive before sundown to stand on the plaza's south side; the Plaza Hotel and the Pulitzer Fountain make the background.",
   "start": "2026-12-04",
-  "time": "Nightly through Hanukkah, Dec 4 to 11. In 2025: 5:30 pm Sunday to Thursday, about 3:45 pm Friday, 8:30 pm Saturday; the 2026 times are not yet published",
-  "type": "holiday",
-  "where": "Grand Army Plaza, Fifth Av at 59 St, across from the Plaza Hotel",
-  "why": "A 36-foot steel menorah, lit by a rabbi raised in a crane basket, against the Plaza Hotel and the edge of the park."
+  "time": "At sundown each night of Hanukkah; times vary by night",
+  "type": "cultural",
+  "where": "Grand Army Plaza, Fifth Av at 59 St, by the Plaza Hotel",
+  "why": "A crowd gathers each night as a lift raises someone to light the giant menorah beside the Plaza Hotel and the park."
+ },
+ "naito-west-side-rendezvous": {
+  "checked": "2026-12-07",
+  "city": "nyc",
+  "end": "2026-12-17",
+  "ideas": [],
+  "lat": 40.7179,
+  "lon": -73.9967,
+  "map": "New York Life Gallery, 167 Canal St, New York, NY",
+  "name": "Katsu Naito: West Side Rendezvous, New York Life Gallery",
+  "source": "https://www.newyorklifegallery.com/",
+  "spot": "The show closes Dec 17. Hours are not posted, so check the gallery's site or call ahead; Canal Street below is good for shooting after.",
+  "start": "2026-11-06",
+  "time": "Gallery hours are not listed; check before going",
+  "type": "photoshow",
+  "where": "167-169 Canal St, 5th floor, Chinatown",
+  "why": "A solo photography show by Katsu Naito in a small fifth-floor gallery above Canal Street."
  },
  "nostalgia-train": {
   "approx": true,
@@ -539,18 +663,11 @@
   "why": "1930s subway cars with rattan seats, ceiling fans and old adverts; riders often come dressed for the period."
  },
  "nye": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-11-16",
   "city": "nyc",
-  "lat": 40.758,
-  "lon": -73.9855,
-  "map": "Times Square, New York, NY",
-  "name": "New Year's Eve in Times Square",
-  "source": "https://abc7ny.com/post/new-years-eve-nycs-times-square-everything-know-ball-drop-how-watch-more/18330767/",
+  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
   "start": "2026-12-31",
-  "time": "2025 pattern: pens open about 3 pm, the ball rises at 6 pm, descends at 11:59 pm; Broadway and Seventh Av close to traffic from about 11 am",
-  "type": "holiday",
-  "where": "Times Square; entry from Sixth or Eighth Av at checkpoints"
+  "where": "Times Square"
  },
  "nye-central-park": {
   "checked": "2026-11-03",
@@ -659,41 +776,6 @@
   "where": "Brick Presbyterian Church, Park Av at 91 St; the trees run down the Park Avenue malls from 54 St to 97 St",
   "why": "A mile and a half of white-lit firs down the middle of Park Avenue, the MetLife Building closing the view."
  },
- "playback-street-party": {
-  "checked": "2026-11-02",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "energy",
-    "recipe": "freeze",
-    "text": "Freeze a dancer mid-move in front of the band with the crowd packed behind.",
-    "title": "Dancing in the street"
-   },
-   {
-    "intent": "place",
-    "recipe": "deep",
-    "text": "Show the whole block with the BAM facade, banners and the crowd sharp from kerb to doorway.",
-    "title": "BAM front"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "Pre-focus by a food stall and wait for two people greeting each other with a hug or handshake.",
-    "title": "Neighbours meeting"
-   }
-  ],
-  "lat": 40.6862,
-  "lon": -73.9777,
-  "map": "BAM Rose Cinemas, 30 Lafayette Ave, Brooklyn, NY",
-  "name": "Playback Street Party at BAM",
-  "source": "https://www.bam.org/film/2026/playback",
-  "spot": "Start on the Lafayette Av pavement facing the BAM facade around midday when the crowd is thickest; the Williamsburgh Savings Bank tower gives a backdrop to the west.",
-  "start": "2026-11-07",
-  "time": "11 am to 5 pm, free (RSVP on the BAM page)",
-  "type": "festival",
-  "where": "Outside BAM Rose Cinemas, Lafayette Av, Fort Greene",
-  "why": "An all-day free street party for Spike Lee's Playback film festival, with local Brooklyn artists, musicians and neighbours outside BAM."
- },
  "saks-light-show": {
   "checked": "2026-11-03",
   "city": "nyc",
@@ -737,41 +819,6 @@
   "start": "2026-12-12",
   "time": "9 am to 9 pm; the start point is announced the week before (39 St and Broadway in 2025)"
  },
- "seaport-diwali": {
-  "checked": "2026-11-02",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "odd",
-    "recipe": "detail",
-    "text": "Fill the frame with hands placing flower petals on the rangoli, with the old cobblestones at the edge.",
-    "title": "Petals on cobblestones"
-   },
-   {
-    "intent": "moment",
-    "recipe": "shallow",
-    "text": "Isolate a hand being decorated with henna and the artist's face just behind.",
-    "title": "Henna hand"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "Use a slow shutter so the dancers' hands blur while the watching crowd stays sharp.",
-    "title": "Dance at dusk"
-   }
-  ],
-  "lat": 40.7068,
-  "lon": -74.0033,
-  "map": "South Street Seaport Museum, 213 Water St, New York, NY",
-  "name": "Diwali at the Seaport Museum",
-  "source": "https://southstreetseaportmuseum.org/diwali",
-  "spot": "Arrive at 4 pm while the large petal rangoli is being laid out; stay for the 5 pm dance as the light goes and the shop windows light up.",
-  "start": "2026-11-10",
-  "time": "4 pm to 6 pm, free; preregistration encouraged",
-  "type": "cultural",
-  "where": "Cobblestones outside 213 Water St, South Street Seaport",
-  "why": "Rangoli in sand and flower petals, henna and a dance performance on the Water Street cobblestones beside 19th-century buildings."
- },
  "sixth-ave-ornaments": {
   "approx": true,
   "checked": "2026-11-03",
@@ -809,56 +856,13 @@
   "where": "Sixth Av at 49 St to 50 St, opposite Radio City Music Hall",
   "why": "Oversized red baubles in the fountain pool, with Radio City's neon across the avenue."
  },
- "thanksgiving": {
-  "checked": "2026-11-03",
+ "threekings": {
+  "checked": "2026-11-23",
   "city": "nyc",
-  "note": "The 100th parade.",
-  "source": "https://www.macysinc.com/newsroom/news/news-details/2026/Macys-Kicks-Off-the-100-Day-Countdown-to-the-100th-Macys-Thanksgiving-Day-Parade/default.aspx",
-  "start": "2026-11-26",
-  "time": "8:30 am to about noon (the 100th parade; Macy's has confirmed the 8:30 am start, not yet the 2026 route map)",
-  "where": "Central Park West from 77 St, Central Park South to Sixth Av, then Sixth Av to 34 St"
- },
- "tree": {
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "source": "https://www.timeout.com/newyork/news/the-2026-rockefeller-center-christmas-tree-lighting-has-officially-been-announced-and-its-happening-earlier-than-you-think-092926",
-  "start": "2026-12-02",
-  "time": "About 7 to 10 pm; the tree is lit near the end (2025 pattern; the 2026 time is not yet announced)"
- },
- "tree-arrival": {
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "The tree hanging from the crane, with the crew's hands on the guide ropes.",
-    "title": "The lift"
-   },
-   {
-    "intent": "place",
-    "recipe": "deep",
-    "text": "The bare tree towering over the rink and the gold Prometheus, the crowd small below.",
-    "title": "Before the lights"
-   },
-   {
-    "intent": "odd",
-    "recipe": "detail",
-    "text": "The branches still bound in rope, a hard hat in the foreground.",
-    "title": "Wrapped"
-   }
-  ],
-  "lat": 40.7587,
-  "lon": -73.9787,
-  "map": "Rockefeller Plaza, New York, NY",
-  "name": "The Rockefeller Center tree arrives",
-  "source": "https://secretnyc.co/rockefeller-center-christmas-tree-2026-details/",
-  "spot": "From the top of the Channel Gardens on Fifth Avenue you see the crane, the tree and Prometheus in one frame. Come early; the lift is in the morning.",
-  "start": "2026-11-07",
-  "time": "Morning: the tree is craned into the plaza (Meet the Tree Day)",
-  "type": "holiday",
-  "where": "Rockefeller Plaza, 49 St to 50 St",
-  "why": "A 70-odd-foot spruce swung into place by crane, wrapped and unlit, with crews in hard hats and a crowd of early risers."
+  "source": "https://elmuseo.org/?p=56780",
+  "start": "2027-01-06",
+  "time": "9 am to 3 pm",
+  "where": "Procession through East Harlem, hosted by El Museo del Barrio, 1230 Fifth Av"
  },
  "union-square-holiday-market": {
   "checked": "2026-11-02",
@@ -895,13 +899,40 @@
   "where": "South end of Union Square Park, by E 14 St",
   "why": "Rows of red-and-white stalls fill the south end of the park, with commuters from the subway exits cutting through shoppers and vendors."
  },
- "veterans": {
-  "checked": "2026-11-03",
+ "unsilent-night": {
+  "checked": "2026-11-30",
   "city": "nyc",
-  "source": "https://www.uclahealth.org/programs/operationmend/events/operation-mend-2026-veterans-day-parade-nyc",
-  "start": "2026-11-11",
-  "time": "March 12:30 pm to about 3:30 pm, rain or shine. The wreath-laying at Madison Square Park comes first, about 11 am (the 2026 time is not yet published)",
-  "where": "Fifth Av, 26 St to about 50 St"
+  "ideas": [
+   {
+    "intent": "place",
+    "recipe": "night",
+    "text": "The procession gathering under the lit Washington Square Arch, speakers held up.",
+    "title": "Crowd at the arch"
+   },
+   {
+    "intent": "energy",
+    "recipe": "drag",
+    "text": "A slow shutter on the procession streaming down a Village street past shop lights.",
+    "title": "Walking sound"
+   },
+   {
+    "intent": "odd",
+    "recipe": "shallow",
+    "text": "One person holding an old boombox on a shoulder, face lit by a streetlamp.",
+    "title": "Boombox carrier"
+   }
+  ],
+  "lat": 40.7312,
+  "lon": -73.9971,
+  "map": "Washington Square Arch, Washington Square Park, New York, NY",
+  "name": "Unsilent Night boombox procession",
+  "source": "https://www.unsilentnight.com/schedule/newyorkny2026/",
+  "spot": "Be at the arch by 5:45 pm to shoot the crowd gathering under the lit arch, then walk alongside and get ahead of the group on a corner to catch it coming toward you.",
+  "start": "2026-12-13",
+  "time": "Meet at the arch at 5:45 pm; the walk starts at 6 pm",
+  "type": "parade",
+  "where": "Washington Square Park arch, through the Village to Tompkins Square Park",
+  "why": "Hundreds of people carrying boomboxes and speakers walk together through the West and East Village at night, each playing one part of Phil Kline's piece."
  },
  "washington-square-tree": {
   "approx": true,
@@ -939,5 +970,55 @@
   "type": "light",
   "where": "Washington Square Park, under the Arch",
   "why": "The tree framed inside the Arch with carollers and a brass quartet: one of the city's classic holiday frames."
+ },
+ "_fixtures": {
+  "checked": "2026-12-07",
+  "games": [
+   {
+    "at": "2026-12-10T19:30",
+    "opp": "Pelicans",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-13T15:00",
+    "opp": "Celtics",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-16T19:30",
+    "opp": "Mavericks",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-18T19:30",
+    "opp": "Magic",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-20T15:00",
+    "opp": "Wizards",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-23T19:30",
+    "opp": "Jazz",
+    "team": "knicks"
+   },
+   {
+    "at": "2026-12-25T12:00",
+    "opp": "Spurs",
+    "team": "knicks"
+   },
+   {
+    "at": "2026-12-27T18:00",
+    "opp": "Nets",
+    "team": "knicks"
+   }
+  ],
+  "source": "league schedules via the sports data tool"
+ },
+ "_status": {
+  "checked": "2026-12-07",
+  "summary": "Confirmed Fifth Avenue Open Street hours and Lunar New Year 2027 dates, added the Brooklyn Flea Dumbo holiday market and Katsu Naito's show, refreshed Knicks and Nets home games, and removed five past events."
  }
 }
