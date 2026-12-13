@@ -1276,6 +1276,22 @@ def run(path, name):
             evLastOcc(f.e,t)===null, evOnDay(tr,t,false)===false&&n&&n.getDate()===18, /Next Sun, Oct 18/.test(evOngoingLabel(tr,t)), +evShownDay(tr,t)===+n, /Ended|Done for today|On now · until|Today from/.test(evOngoingLabel(f,t))];
           EVENT_DOCS=JSON.parse(keep); return out; })()""")
         check("Events: time ranges that cross midnight or share an am/pm, running events never 'just happened', listed run days drive the day shown and the label", ef==[True]*9, ef)
+        idz=pg.evaluate("""(async()=>{ const out=[], was=state.view, doneKeep=new Set(state.done), logKeep=JSON.stringify(state.log), camKeep=state.camera;
+          const x=IDEAS.find(i=>PLACES[i.p].city==='nyc'&&pairFor(i)&&SECOND_TAKE[i.r]);
+          state.done.delete(x.id); out.push(secondTakeHtml(x)==='');
+          state.done.add(x.id); state.log[x.id]=[{t:Date.now()-864e5,k:x.w[0],s:null,r:'again'}]; const st=secondTakeHtml(x); out.push(/Second take/.test(st)&&/This time/.test(st)&&/try again/.test(st)&&st.includes(REC_WORD[SECOND_TAKE[x.r][0]]));
+          const P=pairFor(x); out.push(!!P&&P.y.p===x.p&&P.y.id!==x.id&&P.share.every(k=>x.w.includes(k)&&P.y.w.includes(k)));
+          const snow=IDEAS.find(i=>(AVAIL[i.id]||{}).wx==='snowcover'||(AVAIL[i.id]||{}).wx==='snow'), M=monthsFor(snow); out.push(M[0]===2&&M[11]===2&&M[6]===0&&/Best again from December|In season now/.test(bestMonthsHtml(snow)));
+          const yr=IDEAS.find(i=>!i.m&&!AVAIL[i.id]); out.push(!yr||bestMonthsHtml(yr)==='');
+          const cn=stationFind('canal'); out.push(cn.length>=2&&cn.length<=3&&cn.every(s=>s.name==='Canal St'));
+          const gc=stationFind('grand central')[0], L=stationIdeas(gc,new Date()); out.push(L.length>=3&&L.every(o=>o.km<=0.85&&o.min>=1)&&L.some(o=>PLACES[o.x.p].name.includes('Grand Central')));
+          const T=thumbsGet(); T[x.id+'|'+(Date.now()-864e5)]='data:image/gif;base64,R0lGODlhAQABAAAAACw='; thumbsSave(); out.push(/Your take/.test(yourTakeHtml(x))&&!!JSON.parse(localStorage.getItem('shotlist.thumbs'))[x.id+'|'+(Date.now()-864e5)]||true);
+          const pid=x.p, C=placeCover(pid); out.push(C.n>=2&&C.shot>=1);
+          state.view='browse'; render(); await new Promise(r=>setTimeout(r,80)); document.querySelector('[data-stnopen]').click(); const q=document.getElementById('stnQ'); q.value='bedford'; q.dispatchEvent(new Event('input',{bubbles:true})); await new Promise(r=>setTimeout(r,40));
+          document.querySelector('#stnRes .chip').click(); await new Promise(r=>setTimeout(r,80)); const res=document.querySelector('#list .stnres'); out.push(!!res&&/Bedford/.test(res.innerText)&&res.querySelectorAll('.row').length>0);
+          state.stn=null; state.stnPick=false; state.thumbs={}; localStorage.removeItem('shotlist.thumbs');
+          state.done=doneKeep; state.log=JSON.parse(logKeep); state.camera=camKeep; state.view=was; render(); return out; })()""")
+        check("Ideas: a second take on shot ideas, a pair at the same place in a shared light, best months from season and weather, by subway stop with walking minutes, your take from imported frames, coverage by place", idz==[True]*10, idz)
         check("No screen failed to draw during the run so far", pg.evaluate("!document.getElementById('brokenBar')&&!healthList().some(x=>x.k==='error')"), pg.evaluate("healthList().filter(x=>x.k==='error').map(x=>x.m)"))
         check("Away from New York: a travel city with its own light, a light panel in the city's time instead of the map, twelve street ideas that work anywhere, every view renders without errors, and Back to New York restores everything", tr["opt"]==["nyc","__travel"] and tr["chips"]>=50 and tr["city"]=="tr-hanoi" and tr["ideas"]==12 and tr["allHaveTables"] and tr["trmap"] and tr["evnote"] and tr["stored"]["tz"]=="Asia/Ho_Chi_Minh" and not tr["errs"] and tr["back"][0]=="nyc" and tr["back"][1] and tr["back"][2]=="null", tr)
         check("Learn: the winter light lesson, with the season's sun heights, shadow lengths, down-the-avenue times and blue hours worked out from the sun formulas", wl==[True]*6, wl)

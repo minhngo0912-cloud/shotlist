@@ -2555,6 +2555,70 @@ function standBlock(x){ const sp=spotFor(x), t=new Date(), pl=PLACES[x.p];
   const g=START_GEO[x.p], st=START[x.p];
   return '<div class="part stand"><span class="label">Where to stand</span><p>'+esc(x.work.split(/(?<=\.)\s/)[0])+'</p>'+(st?'<p class="hint">Start at '+esc(st[0])+'.</p>':'')+
     '<div class="callinks">'+(g?'<a class="chip" href="https://www.google.com/maps/dir/?api=1&destination='+g[0]+','+g[1]+'&travelmode=walking" target="_blank" rel="noopener">Walk to the start ↗</a>':'')+'<button type="button" class="chip" data-placemap="'+x.p+'">See it on the map</button></div></div>'; }
+/* ---- Ideas: second take, your take, a pair, best months, by subway stop, coverage ---- */
+const REC_WORD = {zone:"zone-focused",freeze:"frozen",drag:"slow-shutter",deep:"deep and wide",shallow:"close and shallow",night:"after dark",silhouette:"silhouette",interior:"indoors",detail:"close detail"};
+/* The other way to take the same subject: [recipe, what changes, where to stand differently]. */
+const SECOND_TAKE = {
+  zone:["shallow","Pick one person out of the stream instead of the stream itself: f/2, focus on the eyes, let the crowd behind go soft.","Step in to 1.5–2 m and wait for one face to turn."],
+  freeze:["drag","Let the motion show this time: 1/15 s braced, one still thing sharp and the rest streaking past it.","Find a rail or a pillar to brace on, with something that stays still in the frame."],
+  drag:["freeze","Stop the motion this time: 1/1000 s, one gesture at its peak, the energy in the shape instead of the blur.","Stand where the movement comes toward you, not across."],
+  deep:["shallow","Go close on one part of the scene you shot wide: a face, a pair of hands, a sign, with the rest of the place soft behind.","Walk into the scene you framed last time, to 2 m from one subject."],
+  shallow:["deep","Step back and show the whole place this time: f/8, everything sharp, the person you isolated now small in their setting.","Back off to 8–10 m and find a high or edge position."],
+  night:["drag","Make the lights move: 1/8 s with traffic or walkers, braced, the lit signs sharp and the people streaking.","Brace on a lamppost or a mailbox at the corner."],
+  silhouette:["deep","Turn round and shoot with the light behind you: the same place lit from the front, colour and faces instead of shapes.","Put the sun at your back, 90° from last time's line."],
+  interior:["drag","Slow it down inside: 1/8 s braced, the passengers or shoppers blurring past one still figure.","Sit or lean so the camera rests on something."],
+  detail:["deep","Step back and give the detail its place: the sign on its building, the hands in the crowd, f/8 and wide.","Back off until the detail is a small part of the frame."]};
+const LIGHT_NEXT = {am:"gold",mid:"gold",gold:"night",night:"am",rain:"gold"};
+function secondTakeHtml(x){ if(!state.done.has(x.id)) return ""; const T=SECOND_TAKE[x.r]; if(!T) return ""; const last=lastShot(x.id)||{}, alt=T[0];
+  const lastK=last.k&&WHEN[last.k]?last.k:x.w[0], otherW=x.w.find(k=>k!==lastK)||LIGHT_NEXT[lastK]||"gold";
+  const camNow=state.camera, q3=camNow==="q343"||camNow==="q328", want=!q3?null:REC_SCALE[alt]==="close"?"q343":REC_SCALE[alt]==="wide"?"q328":null, other=want&&want!==camNow?want:null, camUse=other||camNow, cam=CAMERAS[camUse], rec=cam&&cam.recipes&&cam.recipes[alt];
+  const lens=other==="q328"?"The 28 takes in more: step in a pace to keep the subject the same size.":other==="q343"?"The 43 is tighter: step back a pace, or use it to pull one thing out of the scene.":"";
+  return '<div class="part sectake"><span class="label">Second take</span><p><b>Last time:</b> '+esc(REC_WORD[x.r]||x.r)+(last.k&&WHEN[last.k]?', '+esc(WHEN[last.k].toLowerCase()):'')+(last.r==="again"?' (marked try again)':last.r==="keep"?' (a keeper)':'')+'. <b>This time:</b> '+esc(REC_WORD[alt]||alt)+', '+esc(WHEN[otherW].toLowerCase())+(other?', with the '+esc(cam.name.replace("Leica ",""))+'.':'.')+'</p>'+
+    '<p>'+esc(T[1])+'</p><p class="note">'+esc(T[2])+(lens?' '+esc(lens):'')+'</p>'+(rec?'<p class="note"><span class="mono">'+esc(rec[0])+'</span></p>':'')+(other?'<div class="callinks"><button type="button" class="chip" data-secondcam="'+other+'">Switch to the '+esc(cam.name.replace("Leica ",""))+'</button></div>':'')+'</div>'; }
+/* Your take: the thumbnails of keepers imported from the camera, kept small on this device. */
+function thumbsGet(){ if(!state.thumbs) state.thumbs=store.get("thumbs",{})||{}; return state.thumbs; }
+function thumbsSave(){ const T=thumbsGet(), keys=Object.keys(T).sort((a,b)=>(+b.split("|")[1])-(+a.split("|")[1])); while(keys.length>80) delete T[keys.pop()]; if(!store.set("thumbs",T)){ while(keys.length>20){ delete T[keys.pop()]; if(store.set("thumbs",T)) break; } } }
+function yourTakeHtml(x){ const T=thumbsGet(), L=Object.entries(T).filter(([k])=>k.split("|")[0]===x.id).sort((a,b)=>(+b[0].split("|")[1])-(+a[0].split("|")[1])).slice(0,4); if(!L.length) return "";
+  return '<div class="part yourtake"><span class="label">Your take</span><div class="ytk">'+L.map(([k,u])=>{ const d=new Date(+k.split("|")[1]); return '<figure><img src="'+u+'" alt="Your frame from '+esc(d.toLocaleDateString("en-US",{month:"short",day:"numeric"}))+'" loading="lazy"><figcaption>'+esc(d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}))+'</figcaption></figure>'; }).join("")+'</div></div>'; }
+async function thumbFromBlob(blob){ const url=URL.createObjectURL(blob); try{ const img=new Image(); img.src=url; await img.decode(); const W=240, sc=W/Math.max(img.naturalWidth,img.naturalHeight), c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*sc); c.height=Math.round(img.naturalHeight*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height); return c.toDataURL("image/jpeg",0.62); } catch(e){ return null; } finally{ URL.revokeObjectURL(url); } }
+/* A pair: the idea at the same place that makes a diptych with this one (wide and close, still and moving), in a light they share. */
+const REC_SCALE = {deep:"wide",silhouette:"wide",zone:"mid",freeze:"mid",drag:"mid",night:"mid",interior:"mid",shallow:"close",detail:"close"}, REC_MOVE = {drag:"move",night:"move",freeze:"still",zone:"still",deep:"still",shallow:"still",detail:"still",silhouette:"still",interior:"still"};
+function pairFor(x){ let best=null; for(const y of IDEAS){ if(y.id===x.id||y.p!==x.p||PLACES[y.p].city!==PLACES[x.p].city) continue; const share=x.w.filter(k=>y.w.includes(k)); if(!share.length) continue;
+    const ax=AVAIL[x.id]||{}, ay=AVAIL[y.id]||{}; if((ax.ev||ay.ev)&&ax.ev!==ay.ev) continue; if((ax.wx||ay.wx)&&ax.wx!==ay.wx) continue;
+    const scale=REC_SCALE[x.r]!==REC_SCALE[y.r], move=REC_MOVE[x.r]!==REC_MOVE[y.r], sc=(scale?3:0)+(move?2:0)+share.length*0.5+(y.i!==x.i?0.5:0)-(state.done.has(y.id)&&!state.done.has(x.id)?0.3:0);
+    if(sc>=2&&(!best||sc>best.sc)) best={y,sc,share,kind:scale?(REC_SCALE[x.r]==="close"||REC_SCALE[y.r]==="close"?"the wide scene and the close one":"two distances on one place"):"the still frame and the moving one"}; }
+  return best; }
+function pairHtml(x){ const P=pairFor(x); if(!P) return ""; const y=P.y;
+  return '<div class="part pairs"><span class="label">Pairs with</span><button type="button" class="row" data-pairgo="'+esc(y.id)+'"><span class="dot" style="background:'+INTENTS[y.i].color+'"></span><span class="t"><b>'+esc(y.t)+'</b><span>'+esc(REC_WORD[y.r]||y.r)+' · '+esc(P.share.map(k=>WHEN[k].toLowerCase()).join(" or "))+(state.done.has(y.id)?' · shot':'')+'</span></span><span class="go" aria-hidden="true">›</span></button><p class="note">A diptych: '+esc(P.kind)+', a few minutes apart in the same '+esc(WHEN[P.share[0]].toLowerCase())+'. Shoot this one first, then turn to the other.</p></div>'; }
+/* Best months: when the idea is at its best across the year, from its season, its event, its dates and its weather. */
+function monthsFor(x){ const a=AVAIL[x.id]||{}, out=new Array(12).fill(1); const only=set=>{ for(let m=0;m<12;m++) out[m]=out[m]===0||!set.has(m+1)?0:2; };
+  if(x.m) only(new Set(x.m)); if(a.m) only(new Set(a.m));
+  if(a.span){ const s0=a.span[0][0]*100+a.span[0][1], e0=a.span[1][0]*100+a.span[1][1], set=new Set(); for(let m=1;m<=12;m++){ for(const d of [1,8,15,22,28]){ const md=m*100+d; if(s0<=e0?(md>=s0&&md<=e0):(md>=s0||md<=e0)){ set.add(m); break; } } } only(set); }
+  if(a.ev){ const E=EVENTS.find(e=>e.id===a.ev), set=new Set(); if(E&&E.when){ const y=new Date().getFullYear(); for(const yy of [y,y+1]){ try{ (E.when(yy)||[]).forEach(([s0,e0])=>{ let d=new Date(s0); const end=e0||s0; while(d<=end){ set.add(d.getMonth()+1); d=new Date(d.getFullYear(),d.getMonth()+1,1); } }); }catch(e){} } } if(set.size) only(set); }
+  if(a.hk) only(new Set([11,12])); if(a.wx==="snow"||a.wx==="snowcover") only(new Set([12,1,2,3]));
+  return out; }
+function bestMonthsHtml(x){ const M=monthsFor(x), now=new Date().getMonth(), any=M.every(v=>v===1), L="JFMAMJJASOND", NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  if(any) return ""; let txt; if(M[now]===2){ let e=now; while(M[(e+1)%12]===2&&(e+1)%12!==now) e=(e+1)%12; txt=e===now?"Best this month only":"In season now, through "+NAMES[e]; } else { let n=now; for(let k=1;k<=12;k++){ if(M[(now+k)%12]===2){ n=(now+k)%12; break; } } txt="Best again from "+NAMES[n]; }
+  return '<div class="bmonths" aria-label="'+esc(txt)+'">'+M.map((v,m)=>'<span class="bm'+(v===2?' on':v===0?' off':'')+(m===now?' cur':'')+'" title="'+NAMES[m]+'">'+L[m]+'</span>').join("")+'<em>'+esc(txt)+'</em></div>'; }
+/* By subway stop: the ideas within a ten-minute walk of a station, best for the light when you come up. */
+function stationsList(){ if(stationsList.v) return stationsList.v; const out=[]; (typeof MAPD_STATIONS!=="undefined"?MAPD_STATIONS:[]).forEach(([n,la,lo,ln])=>{ ln=String(ln||""); const o=out.find(s=>s.name===n&&kmBetween(s,{lat:la,lon:lo})<0.35); if(o){ for(const c of ln) if(!o.lines.includes(c)) o.lines+=c; return; } out.push({name:n,lat:la,lon:lo,lines:ln}); });
+  out.forEach(s=>{ s.lines=[...s.lines].sort((a,b)=>(/\d/.test(a)?0:1)-(/\d/.test(b)?0:1)||a.localeCompare(b)).join(""); }); return stationsList.v=out; }
+function stationFind(q){ q=q.toLowerCase().replace(/street/g,"st").replace(/avenue/g,"av").replace(/[–-]/g," ").replace(/\s+/g," ").trim(); if(q.length<2) return [];
+  const norm=t=>t.toLowerCase().replace(/[–-]/g," ").replace(/\s+/g," "); return stationsList().map(s=>({s,i:norm(s.name).indexOf(q)})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i||a.s.name.length-b.s.name.length).slice(0,8).map(o=>o.s); }
+function stationIdeas(st,t){ const key=lightAt(t), sky=skyAt(t); return cityIdeas().map(x=>{ const sp=spotFor(x), P=PLACES[x.p]; if(typeof P.lat!=="number") return null; const la=sp?sp.S[0]:P.lat, lo=sp?sp.S[1]:P.lon, km=kmBetween(st,{lat:la,lon:lo}); if(km>0.85) return null;
+    const open=ideaOpen(x,t,sky), fit=x.w.includes(key); return {x,km,min:Math.max(1,Math.round(km*1.25*12)),open,fit}; }).filter(Boolean).sort((a,b)=>((b.open&&b.fit)-(a.open&&a.fit))||(b.open-a.open)||(state.done.has(a.x.id)-state.done.has(b.x.id))||a.km-b.km); }
+function stationHtml(){ if(!state.stnPick&&!state.stn) return '<div class="stnbar"><button type="button" class="chip" data-stnopen="1">🚇 By subway stop</button></div>';
+  if(!state.stn) return '<div class="stnpick"><label class="label" for="stnQ">Getting off at</label><input type="search" id="stnQ" placeholder="Station: Canal St, 14 St, Bedford Av…" autocomplete="off" value="'+esc(state.stnQ||"")+'"><div id="stnRes">'+stationResHtml(state.stnQ||"")+'</div><button type="button" class="linkbtn" data-stnclose="1">Cancel</button></div>';
+  const st=state.stn, t=new Date(), L=stationIdeas(st,t);
+  return '<section class="group flat stnres"><div class="group-head"><b>🚇 '+esc(st.name)+'</b><span class="where">'+esc(st.lines.split("").join(" "))+' · '+L.length+' idea'+(L.length===1?'':'s')+' within a 10-minute walk</span></div>'+
+    (L.length?L.map(o=>'<button type="button" class="row'+(state.done.has(o.x.id)?' done':'')+'" data-id="'+o.x.id+'"><span class="dot" style="background:'+INTENTS[o.x.i].color+'"></span><span class="t"><b>'+esc(o.x.t)+'</b><span>'+esc(PLACES[o.x.p].name)+' · '+o.min+' min walk · '+(o.open&&o.fit?'<span class="ok">suits the light now</span>':!o.open?'not on now':'best '+esc(o.x.w.slice(0,2).map(w=>WHEN[w].toLowerCase()).join(" or ")))+'</span></span><span class="go" aria-hidden="true">›</span></button>').join(""):'<p class="msg">No ideas in the app within a ten-minute walk of this station.</p>')+
+    '<p class="foldbar"><button type="button" class="linkbtn" data-stnclear="1">Another station</button></p></section>'; }
+function stationResHtml(q){ const R=stationFind(q); return R.length?'<div class="chips stnchips">'+R.map(s=>'<button type="button" class="chip" data-stn=\''+JSON.stringify({name:s.name,lat:s.lat,lon:s.lon,lines:s.lines}).replace(/'/g,"&#39;")+'\'>'+esc(s.name)+' <small>'+esc(s.lines.split("").join(" "))+'</small></button>').join("")+'</div>':(q.trim().length>=2?'<p class="msg">No station by that name.</p>':''); }
+/* Coverage: how much of each place is shot; the places barely touched. */
+function placeCover(pid){ const all=IDEAS.filter(x=>x.p===pid); return {n:all.length,shot:all.filter(x=>state.done.has(x.id)).length}; }
+function coverLine(){ const P=Object.keys(CITIES[state.city].places).map(pid=>({pid,...placeCover(pid)})).filter(o=>o.n>=3); if(!P.length) return ""; const total=P.reduce((a,o)=>a+o.shot,0); if(!total) return "";
+  const low=P.filter(o=>o.shot/o.n<0.25).sort((a,b)=>a.shot/a.n-b.shot/b.n||b.n-a.n).slice(0,2); if(!low.length) return "";
+  return '<p class="msg coverline">Barely touched: '+low.map(o=>'<button type="button" class="linkbtn" data-coverp="'+o.pid+'">'+esc(PLACES[o.pid].name)+'</button> ('+o.shot+' of '+o.n+')').join(", ")+'.</p>'; }
 function renderCard(){ qCount();
   const x = IDEAS.find(y=>y.id===state.current), card=$("card");
   $("save").disabled=$("done").disabled=!x; $("back").disabled=!state.history.length;
@@ -2578,11 +2642,11 @@ function renderCard(){ qCount();
         '<p class="hint">Tap a setting to see what it does and the other options.</p>' : '')+
       (vr?'<div class="vsteps"><span class="label">Focus '+esc(vr.name.toLowerCase())+'</span><ol>'+(state.camera==="iphone"&&vr.stepsIphone?vr.stepsIphone:vr.steps).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol></div>':'');
   } else {
-    pane=shotLogHtml(x)+'<div class="part"><span class="label">Look for</span><p>'+esc(x.look)+'</p></div>'+standBlock(x)+
+    pane=shotLogHtml(x)+yourTakeHtml(x)+secondTakeHtml(x)+'<div class="part"><span class="label">Look for</span><p>'+esc(x.look)+'</p></div>'+standBlock(x)+
       (VARIANTS[x.id]?'<p class="hint vhint">'+(vr?'Settings are for <b>'+esc(vr.name.toLowerCase())+'</b>. <button type="button" class="linkbtn" data-variant="0">Back to '+esc(VARIANTS[x.id].base.toLowerCase())+'</button>':'Standing '+esc(VARIANTS[x.id].name.toLowerCase().replace(/^from /,""))+' instead? <button type="button" class="linkbtn" data-variant="1" data-vgo="1">Use those settings</button>')+'</p>':'')+
       '<div class="part"><span class="label">Your rule</span><p>'+esc(x.rule)+'</p></div>'+
-      '<div class="part"><span class="label">Best light</span><div class="times">'+x.w.map(w=>'<span class="time">'+WHEN[w]+'</span>').join("")+(x.m?'<span class="time season">'+seasonText(x)+'</span>':'')+(availText(x)?'<span class="time avail">'+esc(availText(x))+'</span>':'')+'</div>'+(winterNote(x)?'<p class="winternote"><b>Winter</b> '+esc(winterNote(x))+'</p>':'')+'</div>'+
-      '<div class="part"><label class="label" for="note">Your notes</label><textarea id="note" rows="2" placeholder="What worked, what was different, what to try next time">'+esc(state.notes[x.id]||"")+'</textarea></div>'+followIdea(x.i,x.p)+igRow(x)+
+      '<div class="part"><span class="label">Best light</span><div class="times">'+x.w.map(w=>'<span class="time">'+WHEN[w]+'</span>').join("")+(x.m?'<span class="time season">'+seasonText(x)+'</span>':'')+(availText(x)?'<span class="time avail">'+esc(availText(x))+'</span>':'')+'</div>'+bestMonthsHtml(x)+(winterNote(x)?'<p class="winternote"><b>Winter</b> '+esc(winterNote(x))+'</p>':'')+'</div>'+
+      pairHtml(x)+'<div class="part"><label class="label" for="note">Your notes</label><textarea id="note" rows="2" placeholder="What worked, what was different, what to try next time">'+esc(state.notes[x.id]||"")+'</textarea></div>'+followIdea(x.i,x.p)+igRow(x)+
       '<div class="jumps">'+
       (st ? '<button type="button" class="jump" data-tab="work"><span><small>Work it</small>'+esc(st[1])+'</span><span class="go" aria-hidden="true">›</span></button>' : '')+
       (co ? '<button type="button" class="jump" data-tab="compose"><span><small>Compose</small>'+esc(TECH[co[0]][0])+'</span><span class="go" aria-hidden="true">›</span></button>' : '')+
@@ -2723,7 +2787,7 @@ function renderList(){ qCount();
   const sortSel='<label class="isort"><span>Sort</span><select id="isort">'+Object.entries(ISORT).filter(([k])=>k!=="near"||state.pos).map(([k,v])=>'<option value="'+k+'"'+(k===sort?' selected':'')+'>'+v+'</option>').join("")+'</select></label>';
   const all0=cityIdeas(), shot0=all0.filter(x=>state.done.has(x.id)).length;
   const prog='<div class="iprog"><span>'+(shot0?'You’ve shot <b>'+shot0+'</b> of '+all0.length+' ideas in '+esc(CITIES[state.city].name):'None shot yet: '+all0.length+' ideas in '+esc(CITIES[state.city].name)+'. Tap Shot it, or swipe a row right, after you shoot one.')+'</span><em><i style="width:'+(all0.length?(shot0/all0.length*100).toFixed(1):0)+'%"></i></em></div>';
-  const head = sw+prog+'<div class="notesbar"><span class="msg">'+m.length+' idea'+(m.length===1?'':'s')+(sort==="place"&&state.pos?', nearest first':'')+'</span>'+sortSel+
+  const head = sw+prog+(saved||again||state.tmrw||state.onNow?'':coverLine()+stationHtml())+'<div class="notesbar"><span class="msg">'+m.length+' idea'+(m.length===1?'':'s')+(sort==="place"&&state.pos?', nearest first':'')+'</span>'+sortSel+
     (noted.length?'<button type="button" class="chip" id="copyNotes">Copy my notes ('+noted.length+')</button>':'')+'</div>';
   const t0=new Date(), key0=lightAt(t0), sky0=skyAt(t0);
   const rowHtml=(x,flat)=>{ const pl=PLACES[x.p], last=lastShot(x.id), open=ideaOpen(x,t0,sky0), fit=x.w.includes(key0), snip=qSnippet(x), mi=milesTo(pl);
@@ -2770,7 +2834,7 @@ function renderList(){ qCount();
   box.innerHTML = head+nowBest+foldBar+
   (state.pos||state.place!=="all"?"":'<div class="intents areajump">'+Object.keys(AREAS).filter(a=>placeOrder().some(pid=>areaOf(pid)===a&&m.some(x=>x.p===pid))).map(a=>'<a class="chip" href="#area-'+a+'">'+AREAS[a]+'</a>').join("")+'</div>')+
   placeOrder().map((pid,n,arr)=>{ const p=PLACES[pid];
-    const rows=m.filter(x=>x.p===pid); if(!rows.length) return "";
+    const rows=m.filter(x=>x.p===pid).sort((a,b)=>state.done.has(a.id)-state.done.has(b.id)); if(!rows.length) return "";
     const first=!state.pos && !arr.slice(0,n).some(q=>areaOf(q)===areaOf(pid)&&m.some(x=>x.p===q));
     const allHere=all0.filter(x=>x.p===pid), shotHere=allHere.filter(x=>state.done.has(x.id)).length, nowHere=rows.filter(x=>x.w.includes(key0)&&ideaOpen(x,t0,sky0)).length, op=isOpen(pid), ph=PHOTOS_INLINE&&PLACE_PHOTO[pid];
     const meta='<button type="button" class="ghmeta" data-ptog="'+pid+'" aria-expanded="'+op+'"'+(foldAll?' disabled':'')+'><span>'+rows.length+' idea'+(rows.length>1?'s':'')+(nowHere?' · <span class="ghnow">'+nowHere+' suit'+(nowHere>1?'':'s')+' now</span>':'')+' · '+shotHere+' of '+allHere.length+' shot</span>'+(foldAll?'':'<span class="ghchev" aria-hidden="true">'+(op?'▴':'▾')+'</span>')+'</button>'+
@@ -7525,7 +7589,7 @@ function placeOrder(){ const all=Object.keys(CITIES[state.city].places), ak=Obje
 function nearSet(){ return new Set(placeOrder().filter(id=>milesTo(PLACES[id])!==null).slice(0,3)); }
 function fillPlaces(){
   const sel=$("place"); sel.innerHTML='<option value="all">Anywhere</option>'+(state.pos?'<option value="near">Closest 3 to me</option>':'')+
-    groupOptions(placeOrder(), id=>{ const d=milesText(milesTo(PLACES[id])); return '<option value="'+id+'">'+esc(PLACES[id].name)+(d?' · '+d:'')+'</option>'; });
+    groupOptions(placeOrder(), id=>{ const d=milesText(milesTo(PLACES[id])), C=placeCover(id); return '<option value="'+id+'">'+esc(PLACES[id].name)+(d?' · '+d:'')+(C.n?' · '+C.shot+'/'+C.n+' shot':'')+'</option>'; });
   sel.value=state.place; if(!sel.value){ state.place="all"; sel.value="all"; }
 }
 // The Filters button: how many filters are on, a one-line summary under the search, and the count on the sheet's button
@@ -7680,9 +7744,12 @@ async function exifRead(file){ const cache=new Map(); const bytes=async(off,len)
       let v; if(type===2) v=String.fromCharCode.apply(null,vb.subarray(0,Math.max(0,cnt-1))); else if(type===3) v=Array.from({length:cnt},(_,k)=>u16(vb,k*2)); else if(type===4) v=Array.from({length:cnt},(_,k)=>u32(vb,k*4)); else if(type===5) v=Array.from({length:cnt},(_,k)=>u32(vb,k*8)/(u32(vb,k*8+4)||1)); else if(type===1||type===7) v=Array.from(vb.subarray(0,cnt)); else v=null;
       out[tag]=v; } return out; };
   const ifd0=await ifd(u32(h8,4)), exif=ifd0[0x8769]?await ifd(ifd0[0x8769][0]):{}, gps=ifd0[0x8825]?await ifd(ifd0[0x8825][0]):{};
+  // an embedded JPEG preview (DNG): in IFD0 or a SubIFD, as JPEGInterchangeFormat or a JPEG-compressed strip
+  let prev=null; const jp=D=>{ if(!D) return; let off=null, len=null; if(D[0x0201]&&D[0x0202]){ off=D[0x0201][0]; len=D[0x0202][0]; } else if(D[0x0103]&&(D[0x0103][0]===6||D[0x0103][0]===7)&&D[0x0111]&&D[0x0117]&&D[0x0111].length===1){ off=D[0x0111][0]; len=D[0x0117][0]; } if(off&&len&&len<8e6&&(!prev||len>prev.len)) prev={off:base+off,len}; };
+  if(base===0){ jp(ifd0); if(ifd0[0x014A]) for(const o of ifd0[0x014A].slice(0,4)){ try{ jp(await ifd(o)); }catch(e){} } }
   const dt=exif[0x9003]||exif[0x9004]||ifd0[0x0132], m=typeof dt==="string"&&dt.match(/^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/), when=m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]):null;
   const dms=(a,ref)=>Array.isArray(a)&&a.length===3?(a[0]+a[1]/60+a[2]/3600)*(/[SW]/.test(ref||"")?-1:1):null, lat=dms(gps[0x0002],gps[0x0001]), lon=dms(gps[0x0004],gps[0x0003]);
-  return {when,lat:isFinite(lat)&&lat?+lat.toFixed(5):null,lon:isFinite(lon)&&lon?+lon.toFixed(5):null,model:typeof ifd0[0x0110]==="string"?ifd0[0x0110].trim():null,iso:exif[0x8827]?exif[0x8827][0]:null,fl:exif[0x920A]?exif[0x920A][0]:null}; }
+  return {when,lat:isFinite(lat)&&lat?+lat.toFixed(5):null,lon:isFinite(lon)&&lon?+lon.toFixed(5):null,model:typeof ifd0[0x0110]==="string"?ifd0[0x0110].trim():null,iso:exif[0x8827]?exif[0x8827][0]:null,fl:exif[0x920A]?exif[0x920A][0]:null,prev,jpeg:base!==0}; }
 /* Match a position and time to a spot (within 150 m) or a place (within 450 m), and to an idea that suits the light then. */
 function exifMatch(E){ if(E.lat==null) return {kind:"none"}; const here={lat:E.lat,lon:E.lon}; let best=null;
   for(const [pid,list] of Object.entries(SPOTS)) list.forEach((S,i)=>{ if(!IDEAS.find(x=>x.id===S[5])) return; const d=kmBetween(here,{lat:S[0],lon:S[1]})*1000; if(d<=150&&(!best||d<best.d)) best={d,pid,id:S[5],spot:S[3]}; });
@@ -7692,18 +7759,20 @@ function exifMatch(E){ if(E.lat==null) return {kind:"none"}; const here={lat:E.l
   return cands.length?{kind:"place",id:cands[0].id,m:Math.round(bp.d),pid:bp.pid,alts:cands.slice(0,6).map(x=>x.id)}:{kind:"none"}; }
 let EXIF_ROWS=[];
 async function exifPick(files){ const out=$("exifOut"); if(!out) return; EXIF_ROWS=[]; out.innerHTML='<p class="msg">Reading '+files.length+' file'+(files.length>1?'s':'')+'…</p>';
-  for(const f of files){ let E; try{ E=await exifRead(f); }catch(e){ E={err:String(e&&e.message||e)}; } const M=E.err?{kind:"none"}:exifMatch(E); EXIF_ROWS.push({name:f.name,E,M,use:!E.err&&M.kind!=="none"&&!!E.when,id:M.id||null}); }
+  for(const f of files){ let E; try{ E=await exifRead(f); }catch(e){ E={err:String(e&&e.message||e)}; } const M=E.err?{kind:"none"}:exifMatch(E); let th=null;
+    if(!E.err&&M.kind!=="none"){ try{ th=E.jpeg?await thumbFromBlob(f):E.prev?await thumbFromBlob(new Blob([await f.slice(E.prev.off,E.prev.off+E.prev.len).arrayBuffer()],{type:"image/jpeg"})):null; }catch(e){ th=null; } }
+    EXIF_ROWS.push({name:f.name,E,M,th,use:!E.err&&M.kind!=="none"&&!!E.when,id:M.id||null}); }
   exifRender(); }
 function exifRender(){ const out=$("exifOut"); if(!out) return; const R=EXIF_ROWS, n=R.filter(r=>r.use&&r.id).length;
   out.innerHTML='<ul class="exlist">'+R.map((r,i)=>{ const x=r.id&&IDEAS.find(z=>z.id===r.id), when=r.E.when?r.E.when.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+' '+hmText(dayMin(r.E.when)):'no date';
       const sel=r.M.kind==="place"?'<select data-exsel="'+i+'">'+r.M.alts.map(id=>{ const y=IDEAS.find(z=>z.id===id); return '<option value="'+id+'"'+(id===r.id?' selected':'')+'>'+esc(y.t)+'</option>'; }).join("")+'</select>':'';
-      return '<li class="'+(r.use?'':'off')+'"><label><input type="checkbox" data-exuse="'+i+'"'+(r.use?' checked':'')+(r.E.err||!r.E.when||r.M.kind==="none"?' disabled':'')+'> <b>'+esc(r.name)+'</b></label><span class="exw">'+esc(when)+(r.E.model?' · '+esc(r.E.model):'')+(r.E.iso?' · ISO '+r.E.iso:'')+'</span>'+
+      return '<li class="'+(r.use?'':'off')+(r.th?' hasth':'')+'">'+(r.th?'<img class="exth" src="'+r.th+'" alt="">':'')+'<label><input type="checkbox" data-exuse="'+i+'"'+(r.use?' checked':'')+(r.E.err||!r.E.when||r.M.kind==="none"?' disabled':'')+'> <b>'+esc(r.name)+'</b></label><span class="exw">'+esc(when)+(r.E.model?' · '+esc(r.E.model):'')+(r.E.iso?' · ISO '+r.E.iso:'')+'</span>'+
         (r.E.err?'<span class="exm">Could not read it: '+esc(r.E.err)+'.</span>':r.M.kind==="none"?'<span class="exm">'+(r.E.lat==null?'No GPS position in the file, so it cannot be placed.':'No spot or place of the app within 450 m of where it was taken.')+'</span>':
           r.M.kind==="spot"?'<span class="exm">'+esc(x?x.t:'')+' · '+esc(r.M.spot)+', '+r.M.m+' m away</span>':'<span class="exm">Near '+esc(PLACES[r.M.pid].name)+' ('+r.M.m+' m); the idea is a guess: '+sel+'</span>')+'</li>'; }).join("")+'</ul>'+
     '<button type="button" class="btn primary" id="exifAdd"'+(n?'':' disabled')+'>Log '+n+' keeper'+(n!==1?'s':'')+'</button> <p class="msg" id="exifMsg" role="status"></p>'; }
 function exifAdd(){ let added=0, dup=0; for(const r of EXIF_ROWS){ if(!r.use||!r.id||!r.E.when) continue; const l=state.log[r.id]=state.log[r.id]||[], t=+r.E.when; if(l.some(en=>Math.abs(en.t-t)<10*60000)){ dup++; continue; }
-    const en={t,k:lightAt(r.E.when),s:null,r:"keep",src:"cam"}; if(r.E.lat!=null) en.p=[r.E.lat,r.E.lon]; l.push(en); l.sort((a,b)=>a.t-b.t); if(l.length>50) l.shift(); state.done.add(r.id); added++; }
-  saveLog(); const msg=$("exifMsg"); if(msg) msg.textContent=(added?added+' logged as keepers.':'Nothing new to log.')+(dup?' '+dup+' already in the log within ten minutes of that time.':''); if(added){ EXIF_ROWS=[]; const inp=$("exifFiles"); if(inp) inp.value=""; if(state.view==="today") renderToday(); } }
+    const en={t,k:lightAt(r.E.when),s:null,r:"keep",src:"cam"}; if(r.E.lat!=null) en.p=[r.E.lat,r.E.lon]; l.push(en); if(r.th){ thumbsGet()[r.id+"|"+t]=r.th; } l.sort((a,b)=>a.t-b.t); if(l.length>50) l.shift(); state.done.add(r.id); added++; }
+  saveLog(); thumbsSave(); const msg=$("exifMsg"); if(msg) msg.textContent=(added?added+' logged as keepers.':'Nothing new to log.')+(dup?' '+dup+' already in the log within ten minutes of that time.':''); if(added){ EXIF_ROWS=[]; const inp=$("exifFiles"); if(inp) inp.value=""; if(state.view==="today") renderToday(); } }
 if($("exifFiles")){ $("exifFiles").addEventListener("change",e=>{ exifPick([...e.target.files]); });
   $("exifOut").addEventListener("click",e=>{ if(e.target.closest("#exifAdd")) exifAdd(); });
   $("exifOut").addEventListener("change",e=>{ const u=e.target.closest("[data-exuse]"); if(u){ EXIF_ROWS[+u.dataset.exuse].use=u.checked; exifRender(); return; } const sl=e.target.closest("[data-exsel]"); if(sl){ EXIF_ROWS[+sl.dataset.exsel].id=sl.value; } }); }
@@ -7989,8 +8058,14 @@ function toggle(set,key){ if(!state.current) return; set.has(state.current)?set.
 $("save").addEventListener("click",()=>toggle(state.saved,"saved"));
 $("done").addEventListener("click",()=>{ if(!state.current) return; logShot(state.current); const tabWas=state.tab; state.tab="idea"; render(); if(tabWas!=="idea") cardToTop(); });
 function notesText(){ return cityIdeas().filter(x=>state.notes[x.id]).map(x=>PLACES[x.p].name+" · "+x.t+" ["+x.id+"]: "+state.notes[x.id].trim()).join("\n"); }
+$("list").addEventListener("input",e=>{ if(e.target.id==="stnQ"){ state.stnQ=e.target.value; const r=$("stnRes"); if(r) r.innerHTML=stationResHtml(state.stnQ); } });
 $("list").addEventListener("click",e=>{
   const lv=e.target.closest("[data-listv]"); if(lv){ state.view=lv.dataset.listv; render(); return; }
+  if(e.target.closest("[data-stnopen]")){ state.stnPick=true; renderList(); const q=$("stnQ"); if(q) q.focus(); return; }
+  if(e.target.closest("[data-stnclose]")){ state.stnPick=false; state.stnQ=""; renderList(); return; }
+  if(e.target.closest("[data-stnclear]")){ state.stn=null; state.stnPick=true; renderList(); const q=$("stnQ"); if(q) q.focus(); return; }
+  const sn=e.target.closest("[data-stn]"); if(sn){ state.stn=JSON.parse(sn.dataset.stn); state.stnPick=false; renderList(); const r=document.querySelector("#list .stnres"); if(r) r.scrollIntoView({block:"start"}); return; }
+  const cp=e.target.closest("[data-coverp]"); if(cp){ state.place=cp.dataset.coverp; store.set("place",state.place); const sel=$("place"); if(sel) sel.value=state.place; state.sort="place"; refilter(); return; }
   if(e.target.closest("#copyNotes")){ const t=notesText(), bar=e.target.closest(".notesbar"), b=e.target.closest("#copyNotes");
     const fallback=()=>{ if(!bar.querySelector("textarea")){ const ta=document.createElement("textarea"); ta.readOnly=true; ta.value=t; bar.appendChild(ta); ta.focus(); ta.select(); } b.textContent="Select and copy the text below"; };
     try{ navigator.clipboard.writeText(t).then(()=>{ b.textContent="Copied"; }, fallback); }catch(err){ fallback(); }
@@ -8020,6 +8095,8 @@ function rowAct(id,dir){ const x=IDEAS.find(y=>y.id===id); if(!x) return;
     if(e&&e.type==="pointerup"&&Math.abs(dx)>=90) rowAct(r.dataset.id,dx<0?-1:1); };
   L.addEventListener("pointerup",end); L.addEventListener("pointercancel",end); })();
 $("card").addEventListener("click",e=>{
+  const sc=e.target.closest("[data-secondcam]"); if(sc&&CAMERAS[sc.dataset.secondcam]){ state.camera=sc.dataset.secondcam; store.set("camera",state.camera); render(); return; }
+  const pg=e.target.closest("[data-pairgo]"); if(pg){ goNextHere(pg.dataset.pairgo); return; }
   const fl=e.target.closest("[data-flow]"); if(fl){ flowAct(fl.dataset.flow); return; }
   const nh=e.target.closest("[data-nexthere]"); if(nh){ goNextHere(nh.dataset.nexthere); return; }
   if(e.target.closest("[data-stay]")){ const x=IDEAS.find(y=>y.id===state.current); if(x) toggleStay(x.p); return; }
