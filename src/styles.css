@@ -1867,3 +1867,26 @@ body.onmap #map:not(.full) .mguide{top:calc(max(10px,env(safe-area-inset-top,0px
 .minewhere select{flex:1;min-width:160px;width:auto}
 .minebtns{display:flex;gap:10px;margin-top:14px}
 .minebtns .btn{flex:1}
+/* December review: idea first, sticky tabs, folded extras, one-row list header, action bar that steps aside */
+.sign{overflow:clip}
+@supports not (overflow:clip){ .sign{overflow:visible} }
+.sign .tabs{position:sticky;top:0;z-index:6;background:var(--sign)}
+.looklead{margin:2px 0 0;font-size:17px;line-height:1.45;max-width:62ch;color:var(--sign-fg)}
+.cardmore{border-top:1px solid var(--sign-line);padding-top:4px}
+.cardmore>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 0;min-height:44px}
+.cardmore>summary::-webkit-details-marker{display:none}
+.cardmore>summary b{font-size:15px}
+.cardmore>summary b::after{content:" ▾";color:var(--sign-muted)}
+.cardmore[open]>summary b::after{content:" ▴"}
+.cardmore>summary span{font-size:13px;color:var(--sign-muted)}
+.cardmore>.part,.cardmore>div{margin-top:14px}
+.lchips{margin-bottom:6px}
+.lchips .chip{min-height:38px;font-size:14px;padding:0 12px}
+.iprog.compact{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.iprog.compact span{flex:none}
+.iprog.compact em{flex:1;margin-top:0}
+.notesbar .foldin{font-size:14px;color:var(--fg)}
+.bar{transition:transform .22s ease}
+body.barhide .bar{transform:translateY(calc(100% + 2px))}
+@media (prefers-reduced-motion:reduce){ .bar{transition:none} }
+.lchips{margin-inline:0;padding-inline:0}

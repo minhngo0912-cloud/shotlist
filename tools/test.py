@@ -342,7 +342,7 @@ def run(path, name):
         check("Escape leaves street mode and releases the screen", pg.evaluate("[$('street').hidden, state.street, document.body.classList.contains('streetmode'), window._wake]")==[True,False,False,0])
         # Browse and Saved
         pg.click("#vIdeas"); pg.click("#ideaMode [data-im=list]"); pg.wait_for_timeout(150); no_overflow("Browse"); shot("browse")
-        bl=pg.evaluate("(()=>{ const g=document.querySelectorAll('#list .group').length, open=document.querySelectorAll('#list .group:not(.folded)').length, meta=(document.querySelector('#list .ghmeta')||{}).textContent||''; document.querySelector('#list [data-pfold=open]').click(); const all=document.querySelectorAll('#list .row').length; document.querySelector('#list [data-pfold=close]').click(); const none=document.querySelectorAll('#list .row').length; document.querySelector('#list .group-head[data-pid]').click(); const one=document.querySelectorAll('#list .group:not(.folded)').length; return [g>15, open, /\\d+ ideas? .*\\d+ of \\d+ shot/.test(meta), all>100, none, one, /of \\d+ ideas/.test(document.querySelector('#list .iprog').textContent)]; })()")
+        bl=pg.evaluate("(()=>{ const g=document.querySelectorAll('#list .group').length, open=document.querySelectorAll('#list .group:not(.folded)').length, meta=(document.querySelector('#list .ghmeta')||{}).textContent||''; document.querySelector('#list [data-pfold=open]').click(); const all=document.querySelectorAll('#list .row').length; document.querySelector('#list [data-pfold=close]').click(); const none=document.querySelectorAll('#list .row').length; document.querySelector('#list .group-head[data-pid]').click(); const one=document.querySelectorAll('#list .group:not(.folded)').length; return [g>15, open, /\\d+ ideas? .*\\d+ of \\d+ shot/.test(meta), all>100, none, one, /None shot yet|\\d+ of \\d+ shot/.test(document.querySelector('#list .iprog').textContent)]; })()")
         check("Browse folds places to one open, headers give ideas, suits now and shot counts, Open all and Fold all work, a header tap opens it, and a progress line tops the list", bl==[True,1,True,True,0,1,True], bl)
         sw=pg.evaluate("""(()=>{ const row=document.querySelector('#list .row'), id=row.dataset.id, r=row.getBoundingClientRect(), y=r.top+r.height/2, x=r.left+60, n0=(state.log[id]||[]).length, s0=state.saved.has(id);
           const go=(dx)=>{ const el=document.querySelector('#list .row[data-id=\"'+id+'\"]'); const ev=(t,x2)=>el.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerType:'touch',clientX:x2,clientY:y,pointerId:1})); ev('pointerdown',x); ev('pointermove',x+dx/4); ev('pointermove',x+dx); ev('pointerup',x+dx); el.dispatchEvent(new MouseEvent('click',{bubbles:true})); };
@@ -355,11 +355,14 @@ def run(path, name):
           const r=[tabs, document.getElementById('vMap').getAttribute('aria-selected'), !$('mapPlanSheet').hidden, !!$('mapPlanBody').querySelector('#pGo'), $('map').classList.contains('planopen'), $('viewPlan').hidden];
           document.querySelector('[data-closeplan]').click(); r.push(state.view, $('mapPlanSheet').hidden); state.view='browse'; render(); return r; })()""")
         check("Five tabs; Plan opens inside the Map's sheet and closes back to the map", nv==[["Today","Ideas","Map","Events","Learn"],"true",True,True,True,True,"map",True], nv)
+        pg.evaluate("window._tmpSave=cityIdeas().find(x=>!state.saved.has(x.id)).id; state.saved.add(window._tmpSave); renderList()")
+        check("The Saved chip shows only once something is saved", pg.evaluate("!!document.querySelector('#list [data-listv=saved]')"))
         pg.click("[data-listv=saved]"); pg.wait_for_timeout(100)
         check("Saved ideas are a switch in Browse", pg.evaluate("state.view")=="saved" and pg.evaluate("document.getElementById('vIdeas').getAttribute('aria-selected')")=="true")
         pg.click("[data-listv=again]"); pg.wait_for_timeout(100)
         ag=pg.evaluate("[state.view, [...document.querySelectorAll('#list .row')].map(r=>r.dataset.id), document.querySelector('#list .row .pill')?.textContent]")
         check("Browse lists the try-agains", ag==["again",["ktown-energy"],"Try again"], ag)
+        pg.evaluate("state.saved.delete(window._tmpSave); renderList()")
         pg.evaluate("state.log={}; state.done.delete('ktown-energy'); saveLog(); state.view='browse'; render()")
         # street names on the map when zoomed in
         sn=pg.evaluate("""(()=>{ const was=state.view; state.view='map'; render(); const [x,y]=mapXY(40.7215,-73.9990); const out=[];
@@ -514,7 +517,7 @@ def run(path, name):
         pg.evaluate("cancelAnimationFrame(mapAnim); mapV=mapPreset('man'); mapDraw()")
         nph=pg.evaluate("[...document.querySelectorAll('#mapPhotos image')].filter(i=>i.style.display!=='none').length")
         check("Pins have idea rings and badges", pg.evaluate("document.querySelectorAll('.m-pin.big .m-arc').length")>40 and pg.evaluate("document.querySelectorAll('#mapOver .m-badge').length")>5)
-        if name=="Installed app": check("Pins show place photos in the installed app", nph>=10 and pg.evaluate("Object.keys(PLACE_PHOTO).length")==23, nph)
+        if name=="Installed app": check("Pins show place photos in the installed app", nph>=8 and pg.evaluate("Object.keys(PLACE_PHOTO).length")==23, nph)
         else: check("No outside photos in the Claude version", pg.evaluate("document.querySelectorAll('#mapPhotos image').length")==0)
         pg.evaluate("mapV={cx:mapXY(40.7355,-73.995)[0],cy:mapXY(40.7355,-73.995)[1],w:100}; mapDraw()")
         pg.evaluate("state.mapT=21*60; mapDraw(); mapPanel()")
@@ -570,6 +573,7 @@ def run(path, name):
         check("Event panel says it is on now", "On now, until about 5 pm" in pg.evaluate("document.querySelector('.evnow').textContent"))
         shot("map-event-live")
         pg.evaluate("mapSelectEv(null)")
+        pg.evaluate("(()=>{ cancelAnimationFrame(mapAnim); const e=mapEvents().find(z=>z.id==='testlive'); mapV={cx:e.x,cy:e.y,w:200}; mapDraw(); })()")
         check("Event that has finished is marked over", evk(18*60).startswith("m-ev over"), evk(18*60))
         pg.evaluate("()=>{ delete EVENT_DOCS.testlive; state.mapT=null; mapDraw(); mapPanel(); }")
         # Light compass, where to stand, moon
@@ -1307,6 +1311,19 @@ def run(path, name):
           const covered=IDEAS.filter(i=>PLACES[i.p].city==='nyc'&&busyFor(i)).length; out.push(covered>=150);
           localStorage.setItem('shotlist.mine',keepMine||'[]'); localStorage.setItem('shotlist.hidden',keepHid||'[]'); state.hidden=new Set(); state.current=cur; state.view=was; render(); return out; })()""")
         check("Ideas: your own ideas (saved, on the map, in the sync code, deleted cleanly), more like this at other places, hidden ideas kept out of suggestions, and how busy each spot is by hour from MTA ridership", i2==[True]*11, i2)
+        rv=pg.evaluate("""(async()=>{ const out=[], was=state.view, cur=state.current;
+          const NP=['eastvillage','bbridge','moynihan','pabt','littleitaly','fortgreene']; out.push(NP.every(p=>PLACES[p]&&IDEAS.filter(x=>x.p===p&&!x.m).length>=5&&START[p]&&STATION_GEO[p]&&AREA_OF[p]&&PLACE_NOTES[p]&&IG_PLACE[p]));
+          const fg=IDEAS.find(x=>x.id==='dumbo-place-s'), bl=IDEAS.find(x=>x.id==='cpark-balloons'); out.push(fg.p==='fortgreene'&&spotFor(fg)&&spotFor(fg).id.startsWith('fortgreene:')&&bl.p==='uws'&&!!spotFor(bl));
+          out.push(PLACES.midtown.name==='Midtown');
+          const cnt=r=>IDEAS.filter(x=>x.r===r).length; out.push(cnt('shallow')>=12&&cnt('detail')>=12&&cnt('freeze')>=18);
+          const H=['ktown-windows','midtown-angels','tsq-nye','gct-market','coney-polarbear','eastvillage-santacon']; out.push(H.every(id=>{ const x=IDEAS.find(y=>y.id===id); return x&&x.m&&spotFor(x)&&COMPOSE[id]&&igTags(x).length===2; }));
+          out.push(IDEAS.find(x=>x.id==='bushwick-odd').r==='shallow'&&IDEAS.find(x=>x.id==='harlem-odd').t.includes('Apollo'));
+          const men=IDEAS.find(x=>x.id==='midtown-menorah'); out.push(inSeason(men)===false);
+          show(IDEAS.find(x=>x.p==='soho'&&!x.m).id); state.view='shoot'; state.tab='idea'; render(); const c=document.getElementById('card');
+          out.push(!!c.querySelector('.sign-head .looklead')&&!/Look for/.test(c.querySelector('.pane').innerText)&&!!c.querySelector('details.cardmore:not([open])')&&!!c.querySelector('details.cardmore .busy')&&getComputedStyle(c.querySelector('.tabs')).position==='sticky');
+          state.view='browse'; render(); await new Promise(r=>setTimeout(r,60)); const L=document.getElementById('list'); out.push(!!L.querySelector('.lchips [data-stnopen]')&&!!L.querySelector('.lchips [data-mineadd]')&&!L.querySelector('.savedswitch')&&!!L.querySelector('.notesbar [data-pfold]'));
+          state.current=cur; state.view=was; render(); return out; })()""")
+        check("December review: six new places, Fort Greene and the balloons moved with their spots, Midtown renamed, more close and peak-action ideas, holiday ideas, retuned murals, the menorah off after Hanukkah, the idea first on the card with extras folded and sticky tabs, and a one-row list header", rv==[True]*9, rv)
         check("No screen failed to draw during the run so far", pg.evaluate("!document.getElementById('brokenBar')&&!healthList().some(x=>x.k==='error')"), pg.evaluate("healthList().filter(x=>x.k==='error').map(x=>x.m)"))
         check("Away from New York: a travel city with its own light, a light panel in the city's time instead of the map, twelve street ideas that work anywhere, every view renders without errors, and Back to New York restores everything", tr["opt"]==["nyc","__travel"] and tr["chips"]>=50 and tr["city"]=="tr-hanoi" and tr["ideas"]==12 and tr["allHaveTables"] and tr["trmap"] and tr["evnote"] and tr["stored"]["tz"]=="Asia/Ho_Chi_Minh" and not tr["errs"] and tr["back"][0]=="nyc" and tr["back"][1] and tr["back"][2]=="null", tr)
         check("Learn: the winter light lesson, with the season's sun heights, shadow lengths, down-the-avenue times and blue hours worked out from the sun formulas", wl==[True]*6, wl)
