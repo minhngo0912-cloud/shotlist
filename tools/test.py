@@ -1292,6 +1292,21 @@ def run(path, name):
           state.stn=null; state.stnPick=false; state.thumbs={}; localStorage.removeItem('shotlist.thumbs');
           state.done=doneKeep; state.log=JSON.parse(logKeep); state.camera=camKeep; state.view=was; render(); return out; })()""")
         check("Ideas: a second take on shot ideas, a pair at the same place in a shared light, best months from season and weather, by subway stop with walking minutes, your take from imported frames, coverage by place", idz==[True]*10, idz)
+        i2=pg.evaluate("""(async()=>{ const out=[], was=state.view, cur=state.current, keepMine=localStorage.getItem('shotlist.mine'), keepHid=localStorage.getItem('shotlist.hidden');
+          const P=PLACES.soho; const rec={id:'my-test1',p:'soho',i:'mood',t:'Test door',look:'A red door',work:'',r:'shallow',w:['gold','night'],at:[P.lat+0.001,P.lon],face:90,made:Date.now()};
+          mineSave(rec); const x=IDEAS.find(i=>i.id==='my-test1'); out.push(!!x&&x.mine&&cityIdeas().includes(x)&&!!spotFor(x)&&spotFor(x).S[2]===90);
+          show('my-test1'); state.view='shoot'; render(); out.push(/Your own idea/.test(document.getElementById('card').innerText));
+          const c=syncDecode(syncEncode()); out.push(c.m.some(m=>m.id==='my-test1'));
+          mineDelete('my-test1'); out.push(!IDEAS.some(i=>i.id==='my-test1')&&!Object.values(SPOTS).flat().some(S=>S[5]==='my-test1'));
+          out.push(mineMerge(c.m)===1&&IDEAS.some(i=>i.id==='my-test1')); mineDelete('my-test1');
+          const y=IDEAS.find(i=>i.p==='soho'&&!i.mine), L=moreLike(y,3); out.push(L.length===3&&L.every(o=>o.y.p!==y.p&&(o.y.r===y.r||o.y.i===y.i))&&new Set(L.map(o=>o.y.p)).size===3);
+          hideIdea(y.id); out.push(!cityIdeas().includes(y)&&!matches(false).includes(y)&&JSON.parse(localStorage.getItem('shotlist.hidden')).includes(y.id)&&moreLike(IDEAS.find(i=>i.p!==y.p&&i.r===y.r),20).every(o=>o.y.id!==y.id));
+          unhideIdea(y.id); out.push(cityIdeas().includes(y));
+          const B=busyFor(y); out.push(BUSY.length===131&&!!B&&B.d<0.8&&BUSY.every(s=>s.wd.length===24&&s.we.length===24));
+          const h=busyHtml(y,'wd'); out.push(/How busy/.test(h)&&(h.match(/<i /g)||[]).length===24&&/Busiest around/.test(h)&&/MTA/.test(h));
+          const covered=IDEAS.filter(i=>PLACES[i.p].city==='nyc'&&busyFor(i)).length; out.push(covered>=150);
+          localStorage.setItem('shotlist.mine',keepMine||'[]'); localStorage.setItem('shotlist.hidden',keepHid||'[]'); state.hidden=new Set(); state.current=cur; state.view=was; render(); return out; })()""")
+        check("Ideas: your own ideas (saved, on the map, in the sync code, deleted cleanly), more like this at other places, hidden ideas kept out of suggestions, and how busy each spot is by hour from MTA ridership", i2==[True]*11, i2)
         check("No screen failed to draw during the run so far", pg.evaluate("!document.getElementById('brokenBar')&&!healthList().some(x=>x.k==='error')"), pg.evaluate("healthList().filter(x=>x.k==='error').map(x=>x.m)"))
         check("Away from New York: a travel city with its own light, a light panel in the city's time instead of the map, twelve street ideas that work anywhere, every view renders without errors, and Back to New York restores everything", tr["opt"]==["nyc","__travel"] and tr["chips"]>=50 and tr["city"]=="tr-hanoi" and tr["ideas"]==12 and tr["allHaveTables"] and tr["trmap"] and tr["evnote"] and tr["stored"]["tz"]=="Asia/Ho_Chi_Minh" and not tr["errs"] and tr["back"][0]=="nyc" and tr["back"][1] and tr["back"][2]=="null", tr)
         check("Learn: the winter light lesson, with the season's sun heights, shadow lengths, down-the-avenue times and blue hours worked out from the sun formulas", wl==[True]*6, wl)

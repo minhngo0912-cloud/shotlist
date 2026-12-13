@@ -1869,6 +1869,7 @@ const state = {
   log: (o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{})(store.get("log",{})), justShot:null, street:false, stayPrev:null
 };
 if(!CAMERAS[state.camera]) state.camera="q343";
+state.hidden=new Set((store.get("hidden",[])||[]).filter(x=>typeof x==="string"));
 /* ---- Away from New York: a travel city ----
    Any city becomes a city entry with one place (its streets) and a set of street ideas that work anywhere; the sun, the light
    windows and the weather come from its coordinates. The map, events and the New York places stay behind. Times follow the
@@ -1903,7 +1904,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inSeason = x => !x.m || x.m.includes(new Date().getMonth()+1);
 const seasonText = x => x.m ? "In season "+x.m.map(n=>["January","February","March","April","May","June","July","August","September","October","November","December"][n-1]).join(" and ") : "";
-const cityIdeas = () => IDEAS.filter(x=>PLACES[x.p].city===state.city && inSeason(x));
+const cityIdeas = () => IDEAS.filter(x=>PLACES[x.p].city===state.city && inSeason(x) && !(state.hidden&&state.hidden.has(x.id)));
 /* When an idea is actually on: days of the week (0 Sunday to 6 Saturday), hours (start inclusive, end exclusive; past midnight when
    start > end), extra months, and the weather it needs. sun: needs direct sun. rain: needs rain or wet ground. dull: best in bad weather.
    Ideas not listed are open whenever their light is right. The plan and Today keep to these; the card shows them under Best light. */
@@ -2607,7 +2608,7 @@ function stationFind(q){ q=q.toLowerCase().replace(/street/g,"st").replace(/aven
   const norm=t=>t.toLowerCase().replace(/[–-]/g," ").replace(/\s+/g," "); return stationsList().map(s=>({s,i:norm(s.name).indexOf(q)})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i||a.s.name.length-b.s.name.length).slice(0,8).map(o=>o.s); }
 function stationIdeas(st,t){ const key=lightAt(t), sky=skyAt(t); return cityIdeas().map(x=>{ const sp=spotFor(x), P=PLACES[x.p]; if(typeof P.lat!=="number") return null; const la=sp?sp.S[0]:P.lat, lo=sp?sp.S[1]:P.lon, km=kmBetween(st,{lat:la,lon:lo}); if(km>0.85) return null;
     const open=ideaOpen(x,t,sky), fit=x.w.includes(key); return {x,km,min:Math.max(1,Math.round(km*1.25*12)),open,fit}; }).filter(Boolean).sort((a,b)=>((b.open&&b.fit)-(a.open&&a.fit))||(b.open-a.open)||(state.done.has(a.x.id)-state.done.has(b.x.id))||a.km-b.km); }
-function stationHtml(){ if(!state.stnPick&&!state.stn) return '<div class="stnbar"><button type="button" class="chip" data-stnopen="1">🚇 By subway stop</button></div>';
+function stationHtml(){ if(!state.stnPick&&!state.stn) return '<div class="stnbar"><button type="button" class="chip" data-stnopen="1">🚇 By subway stop</button><button type="button" class="chip" data-mineadd="1">＋ Your own idea</button>'+(state.hidden.size?'<span class="msg">'+state.hidden.size+' hidden</span>':'')+'</div>';
   if(!state.stn) return '<div class="stnpick"><label class="label" for="stnQ">Getting off at</label><input type="search" id="stnQ" placeholder="Station: Canal St, 14 St, Bedford Av…" autocomplete="off" value="'+esc(state.stnQ||"")+'"><div id="stnRes">'+stationResHtml(state.stnQ||"")+'</div><button type="button" class="linkbtn" data-stnclose="1">Cancel</button></div>';
   const st=state.stn, t=new Date(), L=stationIdeas(st,t);
   return '<section class="group flat stnres"><div class="group-head"><b>🚇 '+esc(st.name)+'</b><span class="where">'+esc(st.lines.split("").join(" "))+' · '+L.length+' idea'+(L.length===1?'':'s')+' within a 10-minute walk</span></div>'+
@@ -2619,6 +2620,91 @@ function placeCover(pid){ const all=IDEAS.filter(x=>x.p===pid); return {n:all.le
 function coverLine(){ const P=Object.keys(CITIES[state.city].places).map(pid=>({pid,...placeCover(pid)})).filter(o=>o.n>=3); if(!P.length) return ""; const total=P.reduce((a,o)=>a+o.shot,0); if(!total) return "";
   const low=P.filter(o=>o.shot/o.n<0.25).sort((a,b)=>a.shot/a.n-b.shot/b.n||b.n-a.n).slice(0,2); if(!low.length) return "";
   return '<p class="msg coverline">Barely touched: '+low.map(o=>'<button type="button" class="linkbtn" data-coverp="'+o.pid+'">'+esc(PLACES[o.pid].name)+'</button> ('+o.shot+' of '+o.n+')').join(", ")+'.</p>'; }
+/* ---- Ideas 2: your own ideas, more like this, how busy at this hour, not for me ---- */
+function ideaPt(x){ const sp=spotFor(x); if(sp) return [sp.S[0],sp.S[1]]; if(x.at) return x.at; const P=PLACES[x.p]; return typeof P.lat==="number"?[P.lat,P.lon]:null; }
+
+/* Not for me: hidden ideas stay out of every suggestion until brought back in Settings. */
+function hideIdea(id){ state.hidden.add(id); store.set("hidden",[...state.hidden]); ROWSW.last={k:"hide",id}; }
+function unhideIdea(id){ state.hidden.delete(id); store.set("hidden",[...state.hidden]); }
+function hiddenHtml(){ const L=[...state.hidden].map(id=>IDEAS.find(x=>x.id===id)).filter(Boolean); if(!L.length) return '<p class="msg">Nothing hidden. Use “Not for me” at the bottom of an idea to keep it out of Today, Another idea, the subway-stop list and plans.</p>';
+  return '<p class="msg">'+L.length+' idea'+(L.length===1?'':'s')+' kept out of suggestions.</p><ul class="hidlist">'+L.map(x=>'<li><span><b>'+esc(x.t)+'</b><small>'+esc(PLACES[x.p].name)+'</small></span><button type="button" class="chip" data-unhide="'+esc(x.id)+'">Bring back</button></li>').join("")+'</ul>'; }
+
+/* Your own ideas: kept on this device and in the sync code, attached to the nearest place so they sit with the rest. */
+const MINE_REC = ["zone","freeze","drag","deep","shallow","night","silhouette","interior","detail"];
+const FACE8 = [["N",0],["NE",45],["E",90],["SE",135],["S",180],["SW",225],["W",270],["NW",315]];
+function mineGet(){ const a=store.get("mine",[]); return Array.isArray(a)?a:[]; }
+function minePlace(lat,lon){ let best=null; for(const [k,P] of Object.entries(PLACES)){ if(P.city!==state.city) continue; if(typeof P.lat!=="number") continue; const d=kmBetween({lat,lon},P); if(!best||d<best.d) best={k,d}; } return best; }
+function mineIdea(m){ return {id:m.id,p:m.p,i:INTENTS[m.i]?m.i:"place",t:m.t,look:m.look||"",work:m.work||"",rule:"Your own idea"+(m.made?", added "+new Date(m.made).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"")+".",r:MINE_REC.includes(m.r)?m.r:"zone",w:(m.w||[]).filter(k=>WHEN[k]).length?(m.w||[]).filter(k=>WHEN[k]):["gold"],m:null,mine:true,at:m.at}; }
+function mineApply(m){ if(!m||typeof m.id!=="string"||!/^my-/.test(m.id)||!PLACES[m.p]||!Array.isArray(m.at)) return false; const x=mineIdea(m), i=IDEAS.findIndex(y=>y.id===m.id);
+  if(i>=0) IDEAS[i]=x; else IDEAS.push(x);
+  const L=SPOTS[m.p]=SPOTS[m.p]||[], si=L.findIndex(S=>S[5]===m.id); if(si>=0) L.splice(si,1);
+  if(typeof m.face==="number") L.push([m.at[0],m.at[1],m.face,"Your spot",m.look||"Where you stood when you added it.",m.id]); return true; }
+function mineLoad(){ mineGet().forEach(mineApply); }
+function mineSave(m){ const a=mineGet(), i=a.findIndex(y=>y.id===m.id); if(i>=0) a[i]=m; else a.push(m); store.set("mine",a); mineApply(m); }
+function mineDelete(id){ store.set("mine",mineGet().filter(m=>m.id!==id)); const i=IDEAS.findIndex(x=>x.id===id); if(i>=0) IDEAS.splice(i,1);
+  Object.values(SPOTS).forEach(L=>{ const si=L.findIndex(S=>S[5]===id); if(si>=0) L.splice(si,1); }); state.saved.delete(id); state.done.delete(id); state.hidden.delete(id); delete state.log[id]; delete state.notes[id];
+  store.set("saved",[...state.saved]); store.set("hidden",[...state.hidden]); saveLog(); if(state.current===id){ state.current=null; pick(); } }
+function mineMerge(list){ let n=0; const a=mineGet(); (Array.isArray(list)?list:[]).forEach(m=>{ if(!m||typeof m.id!=="string"||!/^my-/.test(m.id)||a.some(y=>y.id===m.id)||!PLACES[m.p]) return;
+    const c={id:m.id,p:m.p,i:String(m.i||"place"),t:String(m.t||"Untitled").slice(0,80),look:String(m.look||"").slice(0,600),work:String(m.work||"").slice(0,600),r:String(m.r||"zone"),w:Array.isArray(m.w)?m.w.filter(k=>WHEN[k]):["gold"],at:Array.isArray(m.at)?[+m.at[0],+m.at[1]]:null,face:typeof m.face==="number"?m.face:null,made:+m.made||Date.now()};
+    if(!c.at||!isFinite(c.at[0])||!isFinite(c.at[1])) return; a.push(c); mineApply(c); n++; }); if(n) store.set("mine",a); return n; }
+let MINE_ED=null;
+function mineOpen(id){ const m=id?mineGet().find(y=>y.id===id):null; MINE_ED=m?JSON.parse(JSON.stringify(m)):{id:null,i:"place",r:"zone",w:["gold"],at:null,face:null};
+  let sh=$("mineSheet"); if(!sh){ document.body.insertAdjacentHTML("beforeend",'<div class="sheet" id="mineSheet" hidden><div class="sh-back" data-sclose="1"></div><div class="sh-panel" role="dialog" aria-modal="true" aria-labelledby="mineH"><div class="sh-head"><h2 id="mineH">Your idea</h2><button type="button" class="sh-x" data-sclose="1" aria-label="Close">×</button></div><div class="sh-body" id="mineBody"></div></div></div>'); sh=$("mineSheet");
+    sh.addEventListener("click",mineClick); sh.addEventListener("input",e=>{ const f=e.target; if(!MINE_ED) return; if(f.id==="mineT") MINE_ED.t=f.value; if(f.id==="mineLook") MINE_ED.look=f.value; if(f.id==="mineWork") MINE_ED.work=f.value; });
+    sh.addEventListener("change",e=>{ const f=e.target; if(!MINE_ED) return; if(f.id==="mineI") MINE_ED.i=f.value; if(f.id==="mineR") MINE_ED.r=f.value; if(f.id==="mineFace") MINE_ED.face=f.value===""?null:+f.value;
+      if(f.id==="minePlace"&&f.value){ const P=PLACES[f.value]; MINE_ED.at=[P.lat,P.lon]; MINE_ED.p=f.value; MINE_ED.src="place"; mineBody(); } if(f.dataset.minew){ const k=f.dataset.minew, s=new Set(MINE_ED.w); f.checked?s.add(k):s.delete(k); MINE_ED.w=Object.keys(WHEN).filter(w=>s.has(w)); } }); }
+  mineBody(); sheetOpen("mineSheet"); }
+function mineBody(){ const m=MINE_ED, near=m.at?minePlace(m.at[0],m.at[1]):null;
+  const places=Object.entries(PLACES).filter(([k,P])=>P.city===state.city&&typeof P.lat==="number").sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  $("mineBody").innerHTML='<p class="msg">An idea of your own: a spot you found, a picture you want to come back for. It works like the others — on the map, in Today’s picks, in plans and by subway stop — and goes with the sync code.</p>'+
+    '<label class="sh-l" for="mineT">Title</label><input type="text" id="mineT" maxlength="80" placeholder="The red door on Bond Street" value="'+esc(m.t||"")+'">'+
+    '<label class="sh-l" for="mineLook">What to look for</label><textarea id="mineLook" rows="3" maxlength="600" placeholder="What makes the picture: the light, the subject you wait for">'+esc(m.look||"")+'</textarea>'+
+    '<label class="sh-l" for="mineWork">How to work it <small>optional</small></label><textarea id="mineWork" rows="2" maxlength="600" placeholder="Where to stand, what to wait for, settings">'+esc(m.work||"")+'</textarea>'+
+    '<div class="minegrid"><label><span class="sh-l">Kind</span><select id="mineI">'+Object.entries(INTENTS).map(([k,v])=>'<option value="'+k+'"'+(m.i===k?' selected':'')+'>'+esc(v.name)+'</option>').join("")+'</select></label>'+
+    '<label><span class="sh-l">Style</span><select id="mineR">'+MINE_REC.map(k=>'<option value="'+k+'"'+(m.r===k?' selected':'')+'>'+esc(REC_WORD[k][0].toUpperCase()+REC_WORD[k].slice(1))+'</option>').join("")+'</select></label></div>'+
+    '<span class="sh-l">Best light</span><div class="minew">'+Object.entries(WHEN).map(([k,v])=>'<label class="chk"><input type="checkbox" data-minew="'+k+'"'+(m.w.includes(k)?' checked':'')+'> '+esc(v)+'</label>').join("")+'</div>'+
+    '<span class="sh-l">Where</span><div class="minewhere">'+(m.at?'<p class="msg"><b>'+(m.src==="place"&&m.p?'At '+esc(PLACES[m.p].name):'Pinned at '+m.at[0].toFixed(5)+', '+m.at[1].toFixed(5))+'</b>'+(near&&m.src!=="place"?' · near '+esc(PLACES[near.k].name)+(near.d>1.5?' ('+near.d.toFixed(1)+' km away)':''):'')+'</p>':'<p class="msg">Not set yet.</p>')+
+    '<div class="callinks"><button type="button" class="chip" data-minegps="1">Where I’m standing</button><select id="minePlace" aria-label="Or a place"><option value="">Or a place…</option>'+places.map(([k,P])=>'<option value="'+k+'">'+esc(P.name)+'</option>').join("")+'</select></div><p class="msg" id="mineGpsMsg" role="status"></p></div>'+
+    '<label class="sh-l" for="mineFace">Facing <small>optional, draws the view on the map</small></label><select id="mineFace"><option value="">Not sure</option>'+FACE8.map(([n,d])=>'<option value="'+d+'"'+(m.face===d?' selected':'')+'>'+n+'</option>').join("")+'</select>'+
+    '<p class="msg" id="mineErr" role="alert"></p><div class="minebtns"><button type="button" class="btn primary" data-minesave="1">'+(m.id?'Save changes':'Add the idea')+'</button>'+(m.id?'<button type="button" class="btn" data-minedel="1">Delete</button>':'')+'</div>'; }
+function mineClick(e){ if(e.target.closest("[data-sclose]")){ sheetClose("mineSheet"); return; } const m=MINE_ED; if(!m) return;
+  if(e.target.closest("[data-minegps]")){ const msg=$("mineGpsMsg"); msg.textContent="Finding where you are…";
+    try{ navigator.geolocation.getCurrentPosition(p=>{ const a=p.coords.accuracy; m.at=[+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]; m.src="gps"; const n=minePlace(m.at[0],m.at[1]); if(n) m.p=n.k; mineBody(); const g=$("mineGpsMsg"); if(g) g.textContent=a?'Accurate to about '+Math.round(a)+' m.':''; },
+      ()=>{ msg.textContent="Couldn’t get your position. Pick a place instead, or allow location for this app."; },{timeout:12000,maximumAge:30000,enableHighAccuracy:true}); }catch(err){ msg.textContent="Location isn’t available here. Pick a place instead."; } return; }
+  if(e.target.closest("[data-minedel]")){ const b=e.target.closest("[data-minedel]"); if(b.dataset.minedel!=="2"){ b.dataset.minedel="2"; b.textContent="Delete for good?"; return; } mineDelete(m.id); MINE_ED=null; sheetClose("mineSheet"); render(); renderSettings(); return; }
+  if(e.target.closest("[data-minesave]")){ const err=$("mineErr"), t=(m.t||"").trim();
+    if(!t){ err.textContent="Give it a title."; $("mineT").focus(); return; } if(!m.at){ err.textContent="Set where it is: where you’re standing, or a place."; return; } if(!m.w.length){ err.textContent="Pick at least one light."; return; }
+    const n=minePlace(m.at[0],m.at[1]); const rec={id:m.id||("my-"+Date.now().toString(36)),p:m.src==="place"&&m.p?m.p:(n?n.k:m.p),i:m.i,t:t.slice(0,80),look:(m.look||"").trim(),work:(m.work||"").trim(),r:m.r,w:m.w,at:m.at,face:m.face,made:m.made||Date.now()};
+    const isNew=!m.id; mineSave(rec); MINE_ED=null; sheetClose("mineSheet"); show(rec.id); state.view="shoot"; render(); if($("setSheet")&&!$("setSheet").hidden) renderSettings(); if(isNew) evToast('<span>Added “'+esc(rec.t)+'” to '+esc(PLACES[rec.p].name)+'.</span>'); } }
+function mineListHtml(){ const a=mineGet(); return '<p class="msg">'+(a.length?a.length+' of your own.':'None yet.')+' They live on this device and travel with the sync code.</p>'+(a.length?'<ul class="hidlist">'+a.map(m=>'<li><span><b>'+esc(m.t)+'</b><small>'+esc((PLACES[m.p]||{}).name||"")+'</small></span><button type="button" class="chip" data-mineedit="'+esc(m.id)+'">Edit</button></li>').join("")+'</ul>':'')+'<button type="button" class="btn" data-mineadd="1">Add an idea</button>'; }
+
+/* More like this: the same way of shooting and the same kind of picture, at other places. */
+function moreLike(x,n){ n=n||3; const t=new Date(), key=lightAt(t), sky=skyAt(t), from=state.pos?[state.pos.lat,state.pos.lon]:ideaPt(x);
+  const L=cityIdeas().filter(y=>y.id!==x.id&&y.p!==x.p&&(y.r===x.r||y.i===x.i)).map(y=>{ const pt=ideaPt(y), km=from&&pt?kmBetween({lat:from[0],lon:from[1]},{lat:pt[0],lon:pt[1]}):99, open=ideaOpen(y,t,sky), fit=y.w.includes(key);
+    return {y,km,open,fit,both:y.r===x.r&&y.i===x.i,rec:y.r===x.r}; });
+  L.sort((a,b)=>(b.both-a.both)||(b.rec-a.rec)||((b.open&&b.fit)-(a.open&&a.fit))||(b.open-a.open)||(state.done.has(a.y.id)-state.done.has(b.y.id))||a.km-b.km);
+  const out=[], seenP=new Set(); for(const o of L){ if(seenP.has(o.y.p)) continue; seenP.add(o.y.p); out.push(o); if(out.length>=n) break; } return out; }
+function moreLikeHtml(x){ const L=moreLike(x,3); if(!L.length) return ""; const t=new Date();
+  return '<div class="part morelike"><span class="label">More like this</span>'+L.map(o=>'<button type="button" class="row" data-pairgo="'+esc(o.y.id)+'"><span class="dot" style="background:'+INTENTS[o.y.i].color+'"></span><span class="t"><b>'+esc(o.y.t)+'</b><span>'+esc(PLACES[o.y.p].name)+(o.km<50?' · '+esc(milesText(o.km/1.609)||(o.km.toFixed(1)+' km')):'')+' · '+(o.open&&o.fit?'<span class="ok">suits the light now</span>':!o.open?'not on now':'best '+esc(o.y.w.slice(0,2).map(w=>WHEN[w].toLowerCase()).join(" or ")))+(state.done.has(o.y.id)?' · shot':'')+'</span></span><span class="go" aria-hidden="true">›</span></button>').join("")+
+    '<p class="note">Same '+(L[0].both?'style and kind of picture':L[0].rec?'way of shooting':'kind of picture')+', somewhere else'+(state.pos?', nearest to you':'')+'.</p></div>'; }
+
+/* How busy: subway entries by hour at the station nearest the spot, as a guide to the crowd on the street. */
+const BUSY = (typeof BUSY_RAW==="string"?BUSY_RAW:"").split("\n").filter(Boolean).map(r=>{ const a=r.split("|"); return {name:a[0],lat:+a[1],lon:+a[2],pk:[+a[3],+a[4]],wd:a[5].split("").map(Number),we:a[6].split("").map(Number)}; });
+function busyFor(x){ if(state.city!=="nyc"||!BUSY.length) return null; const pt=ideaPt(x); if(!pt) return null; let best=null;
+  for(const s of BUSY){ const d=kmBetween({lat:pt[0],lon:pt[1]},s); if(d<0.8&&(!best||d<best.d)) best={s,d}; } return best; }
+const hr12 = h => (h%12||12)+(h<12?" am":" pm");
+function busyWord(v){ return v<=1?"empty":v<=3?"quiet":v<=5?"steady":v<=7?"busy":"packed"; }
+function busyHtml(x,dayKind){ const B=busyFor(x); if(!B) return ""; const t=new Date(), we=dayKind?dayKind==="we":(t.getDay()===0||t.getDay()===6), A=we?B.s.we:B.s.wd, h=t.getHours(), today=dayKind?false:true;
+  const c=CITIES[state.city], RS=typeof c.lat==="number"?sunTimes(t,c.lat,c.lon):null, h0=RS?RS[0].getHours():7, h1=RS?RS[1].getHours():16;
+  let pk=0; A.forEach((v,i)=>{ if(v>A[pk]) pk=i; }); let qd=-1; for(let i=Math.max(6,h0);i<=Math.min(21,h1);i++){ if(qd<0||A[i]<A[qd]) qd=i; }
+  const bars=A.map((v,i)=>'<i class="'+(i===h&&today?'now ':'')+(i>=h0&&i<=h1?'day':'')+'" style="height:'+(8+v*9)+'%" title="'+hr12(i)+': '+busyWord(v)+'"></i>').join("");
+  const peakAbs=we?B.s.pk[1]:B.s.pk[0];
+  return '<div class="part busy" data-busyid="'+esc(x.id)+'"><span class="label">How busy</span>'+
+    (today?'<p><b>'+(we?'Weekend':'Weekday')+', '+hr12(h)+': '+busyWord(A[h])+'.</b> '+(A[h]>=6?'Expect a crowd.':A[h]<=2?'A lone figure is easy now.':'')+'</p>':'')+
+    '<div class="busybars" role="img" aria-label="'+esc((we?'Weekends':'Weekdays')+': busiest around '+hr12(pk)+(qd>=0?', quietest daylight hour '+hr12(qd):''))+'">'+bars+'</div><div class="busyax"><span>12 am</span><span>6 am</span><span>noon</span><span>6 pm</span><span></span></div>'+
+    '<p class="note">Busiest around <b>'+hr12(pk)+'</b>'+(qd>=0?'; quietest in daylight around <b>'+hr12(qd)+'</b>':'')+'. Up to '+peakAbs.toLocaleString("en-US")+' people an hour enter '+esc(B.s.name)+(B.d>0.25?', '+Math.round(B.d*1000/80)+' min walk':'')+'.</p>'+
+    '<div class="callinks"><button type="button" class="chip" data-busyday="'+(we?'wd':'we')+'">Show '+(we?'weekdays':'weekends')+'</button></div>'+
+    '<p class="hint">Subway entries by hour, '+(we?'weekend days':'weekdays')+' in November 2026 (MTA). A guide to foot traffic, not a count of people on the street; a station closed for weekend work looks emptier than the street is.</p></div>'; }
 function renderCard(){ qCount();
   const x = IDEAS.find(y=>y.id===state.current), card=$("card");
   $("save").disabled=$("done").disabled=!x; $("back").disabled=!state.history.length;
@@ -2642,15 +2728,16 @@ function renderCard(){ qCount();
         '<p class="hint">Tap a setting to see what it does and the other options.</p>' : '')+
       (vr?'<div class="vsteps"><span class="label">Focus '+esc(vr.name.toLowerCase())+'</span><ol>'+(state.camera==="iphone"&&vr.stepsIphone?vr.stepsIphone:vr.steps).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol></div>':'');
   } else {
-    pane=shotLogHtml(x)+yourTakeHtml(x)+secondTakeHtml(x)+'<div class="part"><span class="label">Look for</span><p>'+esc(x.look)+'</p></div>'+standBlock(x)+
+    pane=shotLogHtml(x)+yourTakeHtml(x)+secondTakeHtml(x)+(x.mine?'<p class="minetag">Your own idea · <button type="button" class="linkbtn" data-mineedit="'+esc(x.id)+'">Edit</button></p>':'')+'<div class="part"><span class="label">Look for</span><p>'+esc(x.look)+'</p></div>'+standBlock(x)+busyHtml(x)+
       (VARIANTS[x.id]?'<p class="hint vhint">'+(vr?'Settings are for <b>'+esc(vr.name.toLowerCase())+'</b>. <button type="button" class="linkbtn" data-variant="0">Back to '+esc(VARIANTS[x.id].base.toLowerCase())+'</button>':'Standing '+esc(VARIANTS[x.id].name.toLowerCase().replace(/^from /,""))+' instead? <button type="button" class="linkbtn" data-variant="1" data-vgo="1">Use those settings</button>')+'</p>':'')+
       '<div class="part"><span class="label">Your rule</span><p>'+esc(x.rule)+'</p></div>'+
       '<div class="part"><span class="label">Best light</span><div class="times">'+x.w.map(w=>'<span class="time">'+WHEN[w]+'</span>').join("")+(x.m?'<span class="time season">'+seasonText(x)+'</span>':'')+(availText(x)?'<span class="time avail">'+esc(availText(x))+'</span>':'')+'</div>'+bestMonthsHtml(x)+(winterNote(x)?'<p class="winternote"><b>Winter</b> '+esc(winterNote(x))+'</p>':'')+'</div>'+
-      pairHtml(x)+'<div class="part"><label class="label" for="note">Your notes</label><textarea id="note" rows="2" placeholder="What worked, what was different, what to try next time">'+esc(state.notes[x.id]||"")+'</textarea></div>'+followIdea(x.i,x.p)+igRow(x)+
+      pairHtml(x)+moreLikeHtml(x)+'<div class="part"><label class="label" for="note">Your notes</label><textarea id="note" rows="2" placeholder="What worked, what was different, what to try next time">'+esc(state.notes[x.id]||"")+'</textarea></div>'+followIdea(x.i,x.p)+igRow(x)+
       '<div class="jumps">'+
       (st ? '<button type="button" class="jump" data-tab="work"><span><small>Work it</small>'+esc(st[1])+'</span><span class="go" aria-hidden="true">›</span></button>' : '')+
       (co ? '<button type="button" class="jump" data-tab="compose"><span><small>Compose</small>'+esc(TECH[co[0]][0])+'</span><span class="go" aria-hidden="true">›</span></button>' : '')+
-      '<button type="button" class="jump" data-tab="settings"><span><small>'+esc(cam.name)+(adv.length?' · adjust for now':'')+'</small><span class="mono">'+esc(rec[0])+'</span></span><span class="go" aria-hidden="true">›</span></button></div>';
+      '<button type="button" class="jump" data-tab="settings"><span><small>'+esc(cam.name)+(adv.length?' · adjust for now':'')+'</small><span class="mono">'+esc(rec[0])+'</span></span><span class="go" aria-hidden="true">›</span></button></div>'+
+      '<p class="notforme">'+(state.hidden.has(x.id)?'Hidden from suggestions. <button type="button" class="linkbtn" data-unhide="'+esc(x.id)+'">Bring it back</button>':'<button type="button" class="linkbtn" data-hideidea="'+esc(x.id)+'">Not for me — hide this idea</button>')+'</p>';
   }
   card.innerHTML =
     '<div class="band" style="background:'+it.color+'"></div>'+
@@ -7650,10 +7737,12 @@ let sheetFrom=null;
 function sheetOpen(id){ const el=$(id); sheetFrom=document.activeElement; el.hidden=false; document.body.classList.add("sheetopen"); requestAnimationFrame(()=>{ el.classList.add("on"); const f=el.querySelector(".sh-x"); if(f) f.focus({preventScroll:true}); }); }
 function sheetClose(id){ const el=$(id); if(el.hidden) return; el.classList.remove("on"); document.body.classList.remove("sheetopen"); setTimeout(()=>{ el.hidden=true; },180); if(sheetFrom&&sheetFrom.focus) sheetFrom.focus({preventScroll:true}); }
 function renderSettings(){ $("setCams").innerHTML=Object.entries(CAMERAS).map(([k,v])=>'<button type="button" role="radio" class="setcam" data-cam="'+k+'" aria-checked="'+(k===state.camera)+'"><b>'+esc(v.name)+'</b><span>'+(k==="q343"?"43 mm f/2 · crops 60–150 mm":k==="q328"?"28 mm f/1.7 · crops 35–90 mm":k==="iphone"?"Main camera, settings in plain words":"General advice for any camera")+'</span></button>').join("");
-  if($("setHealth")) $("setHealth").innerHTML=healthHtml();
+  if($("setHealth")) $("setHealth").innerHTML=healthHtml(); if($("setMine")) $("setMine").innerHTML=mineListHtml(); if($("setHidden")) $("setHidden").innerHTML=hiddenHtml();
   if($("setHomeEd")) $("setHomeEd").innerHTML=homeEditorHtml(); syncTheme(); }
 $("setOpen").addEventListener("click",()=>{ renderSettings(); sheetOpen("setSheet"); });
 $("setSheet").addEventListener("click",e=>{ if(e.target.closest("[data-sclose]")){ sheetClose("setSheet"); return; }
+  if(e.target.closest("[data-mineadd]")){ mineOpen(null); return; } const me=e.target.closest("[data-mineedit]"); if(me){ mineOpen(me.dataset.mineedit); return; }
+  const uh=e.target.closest("[data-unhide]"); if(uh){ unhideIdea(uh.dataset.unhide); renderSettings(); render(); return; }
   if(e.target.closest("#appUpdate")&&typeof window.appUpdate==="function"){ window.appUpdate(t=>{ const m=$("healthMsg"); if(m) m.textContent=t; }); return; }
   if(e.target.closest("#healthClear")){ store.set("health",[]); $("setHealth").innerHTML=healthHtml(); return; }
   if(e.target.closest("#healthCopy")){ const rep=healthReport(), m=$("healthMsg"); try{ navigator.clipboard.writeText(rep).then(()=>{ m.textContent="Copied. Paste it into a message to Claude."; },()=>{ m.textContent="Copying isn't available here."; }); }catch(x){ m.textContent="Copying isn't available here."; } return; }
@@ -7712,12 +7801,13 @@ $("plan").addEventListener("click",e=>{
 state.plan=loadPlan();
 syncNear();
 // Move marks between devices with a copy-and-paste code. Import merges: it only ever adds.
-function syncEncode(){ const j=JSON.stringify({v:1,s:[...state.saved],d:[...state.done],n:state.notes,l:state.log,e:EV_NOTES});
+function syncEncode(){ const j=JSON.stringify({v:1,s:[...state.saved],d:[...state.done],n:state.notes,l:state.log,e:EV_NOTES,m:mineGet(),h:[...state.hidden]});
   return "SL1."+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
 function syncDecode(code){ const m=/SL1\.([A-Za-z0-9_-]+)/.exec(String(code||"").replace(/\s+/g,"")); if(!m) return null;
   try{ const b=m[1].replace(/-/g,"+").replace(/_/g,"/"); const j=JSON.parse(decodeURIComponent(escape(atob(b+"===".slice((b.length+3)%4)))));
     return (j && j.v===1) ? j : null; }catch(e){ return null; } }
-function syncImport(code){ const j=syncDecode(code); if(!j) return null;
+function syncImport(code){ const j=syncDecode(code); if(!j) return null; mineMerge(j.m);
+  if(Array.isArray(j.h)){ j.h.forEach(id=>{ if(typeof id==="string"&&IDEAS.some(x=>x.id===id)) state.hidden.add(id); }); store.set("hidden",[...state.hidden]); }
   const known=new Set(IDEAS.map(x=>x.id)), ok=a=>(Array.isArray(a)?a:[]).filter(id=>typeof id==="string"&&known.has(id)); let s=0,d=0,n=0;
   ok(j.s).forEach(id=>{ if(!state.saved.has(id)){ state.saved.add(id); s++; } });
   ok(j.d).forEach(id=>{ if(!state.done.has(id)){ state.done.add(id); d++; } });
@@ -8061,6 +8151,7 @@ function notesText(){ return cityIdeas().filter(x=>state.notes[x.id]).map(x=>PLA
 $("list").addEventListener("input",e=>{ if(e.target.id==="stnQ"){ state.stnQ=e.target.value; const r=$("stnRes"); if(r) r.innerHTML=stationResHtml(state.stnQ); } });
 $("list").addEventListener("click",e=>{
   const lv=e.target.closest("[data-listv]"); if(lv){ state.view=lv.dataset.listv; render(); return; }
+  if(e.target.closest("[data-mineadd]")){ mineOpen(null); return; }
   if(e.target.closest("[data-stnopen]")){ state.stnPick=true; renderList(); const q=$("stnQ"); if(q) q.focus(); return; }
   if(e.target.closest("[data-stnclose]")){ state.stnPick=false; state.stnQ=""; renderList(); return; }
   if(e.target.closest("[data-stnclear]")){ state.stn=null; state.stnPick=true; renderList(); const q=$("stnQ"); if(q) q.focus(); return; }
@@ -8076,10 +8167,10 @@ $("list").addEventListener("click",e=>{
   const r=e.target.closest(".row"); if(!r) return; if(ROWSW.suppress){ ROWSW.suppress=false; return; } show(r.dataset.id); state.view="shoot"; render(); window.scrollTo({top:0});});
 /* Swipe a row in the list: left to save (or unsave), right to log it as shot. A small note at the bottom offers Undo. */
 const ROWSW={st:null,row:null,suppress:false,last:null};
-function rowToast(msg){ let t=$("rowToast"); if(!t){ t=document.createElement("div"); t.id="rowToast"; t.className="rowtoast"; t.setAttribute("role","status"); document.body.appendChild(t);
-    t.addEventListener("click",e=>{ if(e.target.closest("[data-undo]")) rowUndo(); }); }
+function rowToast(msg){ let t=$("rowToast"); if(!t){ t=document.createElement("div"); t.id="rowToast"; t.className="rowtoast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  if(!t.dataset.undoWired){ t.dataset.undoWired="1"; t.addEventListener("click",e=>{ if(e.target.closest("[data-undo]")) rowUndo(); }); }
   t.innerHTML='<span>'+msg+'</span><button type="button" class="linkbtn" data-undo="1">Undo</button>'; t.classList.add("on"); clearTimeout(ROWSW.tt); ROWSW.tt=setTimeout(()=>t.classList.remove("on"),4500); }
-function rowUndo(){ const L=ROWSW.last; if(!L) return; ROWSW.last=null; if(L.k==="save"){ L.had?state.saved.add(L.id):state.saved.delete(L.id); store.set("saved",[...state.saved]); } else undoShot(L.id);
+function rowUndo(){ const L=ROWSW.last; if(!L) return; ROWSW.last=null; if(L.k==="hide"){ unhideIdea(L.id); show(L.id); state.view="shoot"; render(); const t=$("rowToast"); if(t) t.classList.remove("on"); return; } if(L.k==="save"){ L.had?state.saved.add(L.id):state.saved.delete(L.id); store.set("saved",[...state.saved]); } else undoShot(L.id);
   const t=$("rowToast"); if(t) t.classList.remove("on"); render(); }
 function rowAct(id,dir){ const x=IDEAS.find(y=>y.id===id); if(!x) return;
   if(dir<0){ const had=state.saved.has(id); had?state.saved.delete(id):state.saved.add(id); store.set("saved",[...state.saved]); ROWSW.last={k:"save",id,had}; rowToast((had?'Removed from saved: ':'Saved: ')+'<b>'+esc(x.t)+'</b>'); }
@@ -8097,6 +8188,10 @@ function rowAct(id,dir){ const x=IDEAS.find(y=>y.id===id); if(!x) return;
 $("card").addEventListener("click",e=>{
   const sc=e.target.closest("[data-secondcam]"); if(sc&&CAMERAS[sc.dataset.secondcam]){ state.camera=sc.dataset.secondcam; store.set("camera",state.camera); render(); return; }
   const pg=e.target.closest("[data-pairgo]"); if(pg){ goNextHere(pg.dataset.pairgo); return; }
+  const hi=e.target.closest("[data-hideidea]"); if(hi){ const id=hi.dataset.hideidea, t=(IDEAS.find(z=>z.id===id)||{}).t||""; hideIdea(id); goNext(); rowToast('Hidden “'+esc(t)+'”.'); return; }
+  const uh=e.target.closest("[data-unhide]"); if(uh){ unhideIdea(uh.dataset.unhide); render(); return; }
+  const me=e.target.closest("[data-mineedit]"); if(me){ mineOpen(me.dataset.mineedit); return; }
+  const bd=e.target.closest("[data-busyday]"); if(bd){ const w=bd.closest(".busy"), x=IDEAS.find(z=>z.id===w.dataset.busyid); if(x){ const k=bd.dataset.busyday; w.outerHTML=busyHtml(x,k); } return; }
   const fl=e.target.closest("[data-flow]"); if(fl){ flowAct(fl.dataset.flow); return; }
   const nh=e.target.closest("[data-nexthere]"); if(nh){ goNextHere(nh.dataset.nexthere); return; }
   if(e.target.closest("[data-stay]")){ const x=IDEAS.find(y=>y.id===state.current); if(x) toggleStay(x.p); return; }
@@ -8351,4 +8446,5 @@ function cardSlide(dir){ const c=$("card"); if(!c) return; c.classList.remove("s
 swipeable($("card"),()=>{ goNext(); cardSlide(-1); },()=>{ const had=state.history.length; goBack(); if(had) cardSlide(1); }); swipeable($("street"),goNext,goBack);
 if(!store.get("swipeSeen",false)){ if($("card")){ const h=document.createElement("p"); h.id="swipeHint"; h.className="swipehint"; h.textContent="Tip: swipe the card left for another idea, right to go back.";
   $("card").insertAdjacentElement("afterend",h); } }
+try{ mineLoad(); }catch(e){ healthLog("error","Your ideas: "+(e&&e.message||e)); }
 syncChips(); pick(); state.history=[]; render();
