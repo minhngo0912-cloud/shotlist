@@ -1812,3 +1812,4 @@ body.onmap #map:not(.full) .mguide{top:calc(max(10px,env(safe-area-inset-top,0px
 .travellist{display:flex;flex-wrap:wrap;gap:6px}
 #map.travel > :not(#trmap){display:none} .trmap{position:absolute;inset:0;overflow:auto;padding:14px 14px 90px;color:var(--fg);background:var(--bg);z-index:5} .trmap .tlabel{margin-top:0}
 .trwin{list-style:none;margin:8px 0;padding:0} .trwin li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line,rgba(127,127,127,.2))} .trwin li:first-child{border-top:0} .trwin li.gold b{color:#b07a00} .trwin li.blue b{color:#4b6fd6}
+.event .cal.on small{font-size:.58rem} .event .cal .cal-md{font-size:.72rem;line-height:1.15;font-weight:800;letter-spacing:0}

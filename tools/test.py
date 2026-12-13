@@ -1268,6 +1268,14 @@ def run(path, name):
           out.stored=JSON.parse(localStorage.getItem('shotlist.travel')); out.errs=errs;
           document.querySelector('[data-trback]').click(); await new Promise(r=>setTimeout(r,150)); out.back=[state.city,cityIdeas().length>100,localStorage.getItem('shotlist.travel')]; state.view=wasV; render();
           return out; })()""")
+        ef=pg.evaluate("""(()=>{ const t=evDay(new Date()); const W=x=>JSON.stringify(evWindow({time:x},t));
+          const keep=JSON.stringify(EVENT_DOCS); EVENT_DOCS.tfair={name:"Test fair",type:"market",start:"2026-10-01",end:"2026-10-30",time:"11 am to 7 pm",lat:40.7527,lon:-73.9772};
+          EVENT_DOCS.ttrain={name:"Test train",type:"holiday",start:"2026-10-04",end:"2026-10-25",dates:["2026-10-04","2026-10-18","2026-10-25"],time:"10 am to 5 pm",lat:40.72,lon:-73.99};
+          const rows=eventRows(t), f=rows.find(r=>r.e.id==='tfair'), tr=rows.find(r=>r.e.id==='ttrain'), n=evNextShow(tr,t,60);
+          const out=[W("4 pm to 1 am nightly")==="[960,1500]", W("5 to 11 pm")==="[1020,1380]", W("Mon to Sat 10 am to 7 pm, Sun 11 am to 6 pm")==="[600,1140]", /^\\[(9|10)[0-9][0-9],/.test(W("At sundown each night")),
+            evLastOcc(f.e,t)===null, evOnDay(tr,t,false)===false&&n&&n.getDate()===18, /Next Sun, Oct 18/.test(evOngoingLabel(tr,t)), +evShownDay(tr,t)===+n, /Ended|Done for today|On now · until|Today from/.test(evOngoingLabel(f,t))];
+          EVENT_DOCS=JSON.parse(keep); return out; })()""")
+        check("Events: time ranges that cross midnight or share an am/pm, running events never 'just happened', listed run days drive the day shown and the label", ef==[True]*9, ef)
         check("No screen failed to draw during the run so far", pg.evaluate("!document.getElementById('brokenBar')&&!healthList().some(x=>x.k==='error')"), pg.evaluate("healthList().filter(x=>x.k==='error').map(x=>x.m)"))
         check("Away from New York: a travel city with its own light, a light panel in the city's time instead of the map, twelve street ideas that work anywhere, every view renders without errors, and Back to New York restores everything", tr["opt"]==["nyc","__travel"] and tr["chips"]>=50 and tr["city"]=="tr-hanoi" and tr["ideas"]==12 and tr["allHaveTables"] and tr["trmap"] and tr["evnote"] and tr["stored"]["tz"]=="Asia/Ho_Chi_Minh" and not tr["errs"] and tr["back"][0]=="nyc" and tr["back"][1] and tr["back"][2]=="null", tr)
         check("Learn: the winter light lesson, with the season's sun heights, shadow lengths, down-the-avenue times and blue hours worked out from the sun formulas", wl==[True]*6, wl)
