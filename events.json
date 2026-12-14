@@ -1,4 +1,77 @@
 {
+ "_fixtures": {
+  "checked": "2026-12-14",
+  "games": [
+   {
+    "at": "2026-12-16T19:30",
+    "opp": "Mavericks",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-18T19:30",
+    "opp": "Magic",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-20T15:00",
+    "opp": "Wizards",
+    "team": "nets"
+   },
+   {
+    "at": "2026-12-23T19:30",
+    "opp": "Jazz",
+    "team": "knicks"
+   },
+   {
+    "at": "2026-12-25T12:00",
+    "opp": "Spurs",
+    "team": "knicks"
+   },
+   {
+    "at": "2026-12-27T18:00",
+    "opp": "Nets",
+    "team": "knicks"
+   }
+  ],
+  "note": "Sports data tool unavailable on 2026-12-14; kept the games still ahead from the previous check",
+  "source": "league schedules via the sports data tool"
+ },
+ "_status": {
+  "checked": "2026-12-14",
+  "summary": "Refreshed the Holiday Nostalgia Train Sundays, added the Times Square Wishing Wall, the Ernest Cole opening and Harvey Wang screening at the BDC and the William Klein show at Howard Greenberg, kept the six Knicks and Nets home games still ahead (sports tool unavailable), and removed eight past events."
+ },
+ "bdc-ernest-cole-opening": {
+  "checked": "2026-12-14",
+  "city": "nyc",
+  "ideas": [],
+  "lat": 40.8187,
+  "lon": -73.9176,
+  "map": "Bronx Documentary Center Annex, 364 E 151st St, Bronx, NY",
+  "name": "Opening reception: The True America, photographs of Ernest Cole, Bronx Documentary Center",
+  "source": "https://www.bronxdoc.org/events/upcoming",
+  "spot": "Free with an RSVP on the BDC Eventbrite page; the Annex is a small space, so arrive near 6 pm. The BDC's own events page lists the date as a Saturday, January 16.",
+  "start": "2027-01-16",
+  "time": "Sat 6 to 9 pm; free, RSVP through Eventbrite",
+  "type": "photoshow",
+  "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
+  "why": "Opening night for Ernest Cole's photographs of the United States, documentary street work made after his exile from South Africa, with the BDC crowd of photographers in the room."
+ },
+ "bdc-harvey-wang-films": {
+  "checked": "2026-12-14",
+  "city": "nyc",
+  "ideas": [],
+  "lat": 40.8187,
+  "lon": -73.9176,
+  "map": "Bronx Documentary Center Annex, 364 E 151st St, Bronx, NY",
+  "name": "Screening and Q&A: Harvey Wang short film program, Bronx Documentary Center",
+  "source": "https://www.bronxdoc.org/events/upcoming",
+  "spot": "Free with an RSVP on the BDC Eventbrite page. Come early to see the Wang's World exhibition, which closes the next day.",
+  "start": "2027-01-09",
+  "time": "Sat 6:45 pm; free, RSVP through Eventbrite",
+  "type": "photoshow",
+  "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
+  "why": "Short films by Harvey Wang, the New York documentary photographer whose show Wang's World is up in the same building, followed by a Q&A."
+ },
  "bdc-harvey-wang": {
   "checked": "2026-11-16",
   "city": "nyc",
@@ -275,41 +348,6 @@
   "where": "Coney Island Beach at Stillwell Av",
   "why": "Thousands of people in costumes and swimsuits run into the Atlantic in midwinter, with raw reactions as they hit the water and come back out."
  },
- "fifth-ave-open-streets": {
-  "checked": "2026-12-07",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "deep",
-    "text": "A wide view down the carless avenue packed with walkers and holiday facades.",
-    "title": "Avenue of people"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "Pre-focus on the St. Patrick's steps and wait for someone to stop in the gap of the crowd.",
-    "title": "Cathedral steps"
-   },
-   {
-    "intent": "mood",
-    "recipe": "night",
-    "text": "Catch the Saks facade and street lamps coming on above the dark crowd.",
-    "title": "Blue hour lights"
-   }
-  ],
-  "lat": 40.7589,
-  "lon": -73.9773,
-  "map": "5th Ave & W 50th St, New York, NY",
-  "name": "Fifth Avenue holiday Open Streets",
-  "source": "https://nyc.streetsblog.org/2026/12/02/fifth-avenue-holiday-open-street-returns-for-only-six-hours",
-  "spot": "Stand in the roadway at 50 St facing south to fill the frame with people and the decorated facades; the light goes blue from about 4:15 pm.",
-  "start": "2026-12-13",
-  "time": "Sunday noon to 6 pm",
-  "type": "gathering",
-  "where": "Fifth Av, 48 St to 57 St, around Rockefeller Center and St. Patrick's Cathedral",
-  "why": "Fifth Avenue closed to cars and filled curb to curb with holiday crowds, between the cathedral, Saks and the Rockefeller tree."
- },
  "grand-central-fair": {
   "checked": "2026-11-03",
   "city": "nyc",
@@ -382,21 +420,21 @@
   "where": "Hudson Yards Public Square, 33 St at Tenth Av",
   "why": "The Vessel's honeycomb lit against the glass towers, and lit tunnels across the plaza: strong geometry for night street work."
  },
- "leica-asnin-act-one": {
-  "checked": "2026-11-30",
+ "klein-howard-greenberg": {
+  "checked": "2026-12-14",
   "city": "nyc",
+  "end": "2027-01-27",
   "ideas": [],
-  "lat": 40.7403,
-  "lon": -74.0068,
-  "map": "Leica Store and Gallery New York, 406 W 13th St, New York, NY",
-  "name": "Marc Asnin: Act One, talk and signing at Leica Store New York",
-  "source": "https://www.eventbrite.com/e/marc-asnin-act-one-a-century-in-the-making-tickets-2005293177876",
-  "spot": "Seating is limited and first-come, first-served even with a reservation; it starts promptly at 11 am.",
-  "start": "2026-12-12",
-  "time": "11 am to 12:30 pm; reserve on Eventbrite, no price listed",
+  "lat": 40.7625,
+  "lon": -73.9719,
+  "map": "Howard Greenberg Gallery, 41 E 57th St, New York, NY",
+  "name": "William Klein: Vintage + Fashion + (1926-2026), Howard Greenberg Gallery",
+  "source": "https://www.howardgreenberg.com/exhibitions/",
+  "spot": "A gallery show, so no ticket; check the gallery's hours on its site before going. Most prints are vintage, with painted contact sheets alongside.",
+  "start": "2026-11-19",
   "type": "photoshow",
-  "where": "Leica Store and Gallery, 406 W 13 St, Meatpacking District",
-  "why": "Documentary photographer Marc Asnin talks about Act One, a 703-page survey of the first 25 years of this century by more than 100 photographers, then signs copies."
+  "where": "Fuller Building, 41 E 57 St, Suite 801, Midtown",
+  "why": "Nearly 50 black-and-white prints from 1954 to the mid-1960s that pair Klein's New York, Paris, Moscow and Puerto Rico street photography with his fashion work shot on the street."
  },
  "leica-trade-in-dec": {
   "checked": "2026-11-30",
@@ -536,78 +574,6 @@
   "where": "Macy's, Broadway at 34 St to 35 St",
   "why": "Animated windows playing in sequence along Broadway, with Herald Square's crowds and yellow cabs reflected in the glass. In the parade's 100th year Macy's has promised special windows."
  },
- "menorah-brooklyn": {
-  "checked": "2026-11-16",
-  "city": "nyc",
-  "end": "2026-12-12",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "night",
-    "text": "The lit menorah in front of the floodlit Soldiers' and Sailors' Arch.",
-    "title": "Arch and menorah"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "People dancing in a circle on the plaza after the lighting.",
-    "title": "Dancing crowd"
-   },
-   {
-    "intent": "odd",
-    "recipe": "detail",
-    "text": "Close on a small menorah strapped to a car roof as it rounds the plaza.",
-    "title": "Car menorahs"
-   }
-  ],
-  "lat": 40.6743,
-  "lon": -73.9702,
-  "map": "Grand Army Plaza, Flatbush Ave & Plaza St, Brooklyn, NY",
-  "name": "Largest menorah lighting, Brooklyn",
-  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
-  "spot": "Stand on the plaza's north side looking toward the arch so the menorah and the arch line up.",
-  "start": "2026-12-04",
-  "time": "At sundown each night of Hanukkah; times vary by night",
-  "type": "cultural",
-  "where": "Grand Army Plaza, Prospect Heights",
-  "why": "Nightly lightings in front of the Soldiers' and Sailors' Arch draw families, music and, some nights, latkes and a car menorah parade."
- },
- "menorah-manhattan": {
-  "checked": "2026-11-16",
-  "city": "nyc",
-  "end": "2026-12-12",
-  "ideas": [
-   {
-    "intent": "moment",
-    "recipe": "night",
-    "text": "The lift at the top of the menorah as the new flame goes on.",
-    "title": "The lighting"
-   },
-   {
-    "intent": "place",
-    "recipe": "deep",
-    "text": "The full menorah with the Plaza Hotel facade and Fifth Avenue traffic around it.",
-    "title": "Menorah and Plaza"
-   },
-   {
-    "intent": "mood",
-    "recipe": "shallow",
-    "text": "Upturned faces lit by the flames and camera phones.",
-    "title": "Faces in the crowd"
-   }
-  ],
-  "lat": 40.7644,
-  "lon": -73.9734,
-  "map": "Grand Army Plaza, 5th Ave & E 59th St, New York, NY",
-  "name": "World's largest menorah lighting, Manhattan",
-  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
-  "spot": "Arrive before sundown to stand on the plaza's south side; the Plaza Hotel and the Pulitzer Fountain make the background.",
-  "start": "2026-12-04",
-  "time": "At sundown each night of Hanukkah; times vary by night",
-  "type": "cultural",
-  "where": "Grand Army Plaza, Fifth Av at 59 St, by the Plaza Hotel",
-  "why": "A crowd gathers each night as a lift raises someone to light the giant menorah beside the Plaza Hotel and the park."
- },
  "naito-west-side-rendezvous": {
   "checked": "2026-12-07",
   "city": "nyc",
@@ -626,9 +592,14 @@
   "why": "A solo photography show by Katsu Naito in a small fifth-floor gallery above Canal Street."
  },
  "nostalgia-train": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-12-14",
   "city": "nyc",
+  "dates": [
+   "2026-12-06",
+   "2026-12-13",
+   "2026-12-20",
+   "2026-12-27"
+  ],
   "end": "2026-12-27",
   "ideas": [
    {
@@ -654,26 +625,13 @@
   "lon": -73.9898,
   "map": "2 Av Station, E Houston St, New York, NY",
   "name": "Holiday Nostalgia Train",
-  "source": "https://www.nytransitmuseum.org/holidaynostalgiarides",
+  "source": "https://www.amny.com/news/subway-nostalgia-trains-mta-holidays-2026/",
   "spot": "Board at the start, 2 Av–Houston, for room to move; ride the whole way and shoot the platforms as the old train pulls in among today's riders.",
   "start": "2026-12-06",
-  "time": "Sundays in December, about 10 am to 5 pm (2025): uptown from 2 Av–Houston St at 10 am, noon, 2 and 4 pm; downtown from 96 St–2 Av at 11 am, 1, 3 and 5 pm. The 2026 schedule is not yet announced",
+  "time": "Sundays 10 am to 5 pm; uptown trips start at 2 Av on the F track and run to 96 St on the Q, standard $3 fare",
   "type": "holiday",
   "where": "The F and Q lines, 2 Av–Houston St to 96 St–2 Av",
-  "why": "1930s subway cars with rattan seats, ceiling fans and old adverts; riders often come dressed for the period.",
-  "dates": [
-   "2026-12-06",
-   "2026-12-13",
-   "2026-12-20",
-   "2026-12-27"
-  ]
- },
- "nye": {
-  "checked": "2026-11-16",
-  "city": "nyc",
-  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
-  "start": "2026-12-31",
-  "where": "Times Square"
+  "why": "1930s subway cars with rattan seats, ceiling fans and old adverts; riders often come dressed for the period."
  },
  "nye-central-park": {
   "checked": "2026-11-03",
@@ -745,6 +703,13 @@
   "type": "fireworks",
   "where": "Grand Army Plaza and the north end of the Long Meadow, Prospect Park",
   "why": "Fireworks over the park with the Soldiers' and Sailors' Arch nearby, and a smaller, friendlier crowd than Manhattan."
+ },
+ "nye": {
+  "checked": "2026-11-16",
+  "city": "nyc",
+  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
+  "start": "2026-12-31",
+  "where": "Times Square"
  },
  "park-avenue-trees": {
   "checked": "2026-11-03",
@@ -818,13 +783,6 @@
   "where": "Saks, Fifth Av at 49 St to 50 St, facing the Channel Gardens",
   "why": "The whole facade pulses with light to music, and the crowd on Fifth Avenue is lit by it every ten minutes."
  },
- "santacon": {
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "source": "https://www.eventbrite.com/e/santacon-2026-nycs-official-santacon-tickets-2002895442184",
-  "start": "2026-12-12",
-  "time": "9 am to 9 pm; the start point is announced the week before (39 St and Broadway in 2025)"
- },
  "sixth-ave-ornaments": {
   "approx": true,
   "checked": "2026-11-03",
@@ -870,6 +828,42 @@
   "time": "9 am to 3 pm",
   "where": "Procession through East Harlem, hosted by El Museo del Barrio, 1230 Fifth Av"
  },
+ "times-square-wishing-wall": {
+  "checked": "2026-12-14",
+  "city": "nyc",
+  "end": "2026-12-29",
+  "ideas": [
+   {
+    "intent": "moment",
+    "recipe": "shallow",
+    "text": "A person bent over the wall writing on a scrap of confetti, pen in hand, with the crowd soft behind.",
+    "title": "Writing a wish"
+   },
+   {
+    "intent": "place",
+    "recipe": "night",
+    "text": "The wishing wall small in the frame with the Times Square screens stacked above it at dusk.",
+    "title": "Wall under the screens"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "A tight frame of handwritten wishes on the wall, in several languages and hands.",
+    "title": "Wishes up close"
+   }
+  ],
+  "lat": 40.759,
+  "lon": -73.9851,
+  "map": "Broadway & W 46th St, New York, NY",
+  "name": "Times Square New Year's Eve Wishing Wall",
+  "source": "https://www.timessquarenyc.org/news-and-press-releases/wishing-wall-2026",
+  "spot": "The wall moves between the Broadway plazas from 45 St to 47 St; look for it near the TKTS steps first. Late afternoon into blue hour puts the glow of the screens on faces.",
+  "start": "2026-12-01",
+  "time": "Daily 11 am to 8 pm, closed Dec 25; free",
+  "type": "holiday",
+  "where": "Broadway plazas, 45 St to 47 St, Times Square",
+  "why": "A steady stream of tourists and locals stop to write and read wishes under the Times Square screens, so there are faces and hands to work with all day."
+ },
  "union-square-holiday-market": {
   "checked": "2026-11-02",
   "city": "nyc",
@@ -904,127 +898,5 @@
   "type": "market",
   "where": "South end of Union Square Park, by E 14 St",
   "why": "Rows of red-and-white stalls fill the south end of the park, with commuters from the subway exits cutting through shoppers and vendors."
- },
- "unsilent-night": {
-  "checked": "2026-11-30",
-  "city": "nyc",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "night",
-    "text": "The procession gathering under the lit Washington Square Arch, speakers held up.",
-    "title": "Crowd at the arch"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "A slow shutter on the procession streaming down a Village street past shop lights.",
-    "title": "Walking sound"
-   },
-   {
-    "intent": "odd",
-    "recipe": "shallow",
-    "text": "One person holding an old boombox on a shoulder, face lit by a streetlamp.",
-    "title": "Boombox carrier"
-   }
-  ],
-  "lat": 40.7312,
-  "lon": -73.9971,
-  "map": "Washington Square Arch, Washington Square Park, New York, NY",
-  "name": "Unsilent Night boombox procession",
-  "source": "https://www.unsilentnight.com/schedule/newyorkny2026/",
-  "spot": "Be at the arch by 5:45 pm to shoot the crowd gathering under the lit arch, then walk alongside and get ahead of the group on a corner to catch it coming toward you.",
-  "start": "2026-12-13",
-  "time": "Meet at the arch at 5:45 pm; the walk starts at 6 pm",
-  "type": "parade",
-  "where": "Washington Square Park arch, through the Village to Tompkins Square Park",
-  "why": "Hundreds of people carrying boomboxes and speakers walk together through the West and East Village at night, each playing one part of Phil Kline's piece."
- },
- "washington-square-tree": {
-  "approx": true,
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "end": "2027-01-01",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "night",
-    "text": "The tree framed by the Arch, Fifth Avenue's lights behind.",
-    "title": "The tree in the Arch"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "A brass player's breath and the lit tree behind.",
-    "title": "The quartet"
-   },
-   {
-    "intent": "mood",
-    "recipe": "night",
-    "text": "A lone figure under the Arch late in the evening.",
-    "title": "After the crowd"
-   }
-  ],
-  "lat": 40.7312,
-  "lon": -73.9973,
-  "map": "Washington Square Arch, New York, NY",
-  "name": "Washington Square tree lighting",
-  "source": "https://washingtonsquarenyc.org/the-annual-holiday-tree-lighting",
-  "spot": "From the fountain, looking north, so the tree sits inside the Arch with Fifth Avenue beyond.",
-  "start": "2026-12-10",
-  "time": "6 pm on the lighting night (Thu Dec 11 in 2025; the 2026 date is usually the first or second week of December); then lit 4 pm to 1 am nightly",
-  "type": "light",
-  "where": "Washington Square Park, under the Arch",
-  "why": "The tree framed inside the Arch with carollers and a brass quartet: one of the city's classic holiday frames."
- },
- "_fixtures": {
-  "checked": "2026-12-07",
-  "games": [
-   {
-    "at": "2026-12-10T19:30",
-    "opp": "Pelicans",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-13T15:00",
-    "opp": "Celtics",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-16T19:30",
-    "opp": "Mavericks",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-18T19:30",
-    "opp": "Magic",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-20T15:00",
-    "opp": "Wizards",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-23T19:30",
-    "opp": "Jazz",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-12-25T12:00",
-    "opp": "Spurs",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-12-27T18:00",
-    "opp": "Nets",
-    "team": "knicks"
-   }
-  ],
-  "source": "league schedules via the sports data tool"
- },
- "_status": {
-  "checked": "2026-12-07",
-  "summary": "Confirmed Fifth Avenue Open Street hours and Lunar New Year 2027 dates, added the Brooklyn Flea Dumbo holiday market and Katsu Naito's show, refreshed Knicks and Nets home games, and removed five past events."
  }
 }
