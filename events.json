@@ -1,22 +1,7 @@
 {
  "_fixtures": {
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "games": [
-   {
-    "at": "2026-12-16T19:30",
-    "opp": "Mavericks",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-18T19:30",
-    "opp": "Magic",
-    "team": "nets"
-   },
-   {
-    "at": "2026-12-20T15:00",
-    "opp": "Wizards",
-    "team": "nets"
-   },
    {
     "at": "2026-12-23T19:30",
     "opp": "Jazz",
@@ -33,12 +18,12 @@
     "team": "knicks"
    }
   ],
-  "note": "Sports data tool unavailable on 2026-12-14; kept the games still ahead from the previous check",
+  "note": "Sports data tool unavailable on 2026-12-21; kept the games still ahead from the previous check",
   "source": "league schedules via the sports data tool"
  },
  "_status": {
-  "checked": "2026-12-14",
-  "summary": "Refreshed the Holiday Nostalgia Train Sundays, added the Times Square Wishing Wall, the Ernest Cole opening and Harvey Wang screening at the BDC and the William Klein show at Howard Greenberg, kept the six Knicks and Nets home games still ahead (sports tool unavailable), and removed eight past events."
+  "checked": "2026-12-21",
+  "summary": "Added Good Riddance Day and the confetti test in Times Square, the Queens Farm Winter Lantern Festival and the ICP Japanese women photographers show, refreshed the Bergdorf and Macy's window sources to 2026 articles, removed four ended or poorly sourced events, kept three Knicks home games (sports tool unavailable)."
  },
  "bdc-ernest-cole-opening": {
   "checked": "2026-12-14",
@@ -89,8 +74,7 @@
   "why": "An exhibition of Harvey Wang's photographs and films, decades of documentary work on New York people and their trades."
  },
  "bergdorf-windows": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-12-21",
   "city": "nyc",
   "end": "2027-01-04",
   "ideas": [
@@ -117,10 +101,10 @@
   "lon": -73.9737,
   "map": "Bergdorf Goodman, 754 5th Ave, New York, NY",
   "name": "Bergdorf Goodman holiday windows",
-  "source": "https://abc7ny.com/post/bergdorf-goodman-unveil-2025-christmas-window-display-fifth-avenue/18179840/",
+  "source": "https://www.mannpublications.com/fashionmannuscript/2026/11/20/bergdorf-goodman-ushers-in-the-holiday-season-with-a-winters-invitation/",
   "spot": "After dark from the kerb, so the window and the people looking into it are both in the frame. Late evening, after 9, the crowd thins.",
   "start": "2026-11-19",
-  "time": "On view at all hours once unveiled (Thu Nov 20 at 6 pm in 2025); the 2026 unveiling is not yet announced",
+  "time": "On view at all hours; the 2026 windows, themed A Winter's Invitation, were unveiled Nov 20",
   "type": "holiday",
   "where": "Bergdorf Goodman, Fifth Av at 57 St to 58 St",
   "why": "Hand-built tableaux, the most elaborate windows on Fifth Avenue; after dark the reflections of passers-by lie over the scenes."
@@ -190,56 +174,6 @@
   "type": "light",
   "where": "Bronx Zoo, Bronx River or Southern Blvd gates",
   "why": "Giant animal lanterns along wooded paths."
- },
- "brooklyn-flea-dumbo-holiday": {
-  "checked": "2026-12-07",
-  "city": "nyc",
-  "dates": [
-   "2026-11-14",
-   "2026-11-15",
-   "2026-11-21",
-   "2026-11-22",
-   "2026-11-28",
-   "2026-11-29",
-   "2026-12-05",
-   "2026-12-06",
-   "2026-12-12",
-   "2026-12-13",
-   "2026-12-19",
-   "2026-12-20"
-  ],
-  "end": "2026-12-20",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "deep",
-    "text": "Wide frame of the stalls and shoppers with the stone archway and bridge steel overhead.",
-    "title": "Under the arch"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "A dealer and buyer mid-negotiation over a vintage piece, caught at the handshake or the shrug.",
-    "title": "The haggle"
-   },
-   {
-    "intent": "odd",
-    "recipe": "detail",
-    "text": "Close-up of an odd object on a table, such as old cameras, signs or toys, with a hand reaching in.",
-    "title": "Strange wares"
-   }
-  ],
-  "lat": 40.7034,
-  "lon": -73.9886,
-  "map": "Manhattan Bridge Archway, 80 Pearl St, Brooklyn, NY",
-  "name": "Brooklyn Flea holiday market under the Manhattan Bridge archway",
-  "source": "https://www.brooklynflea.com/Locations",
-  "spot": "Stand at the Pearl Street mouth of the archway and shoot inward so the arch frames the crowd; afternoon light rakes in from Water Street. Busiest from noon to 3 pm.",
-  "start": "2026-11-14",
-  "time": "Sat and Sun 10 am to 5 pm; free entry",
-  "type": "market",
-  "where": "Dumbo Archway, 80 Pearl St, under the Manhattan Bridge",
-  "why": "Vintage stalls, shoppers and dealers packed under a stone archway, with cobblestones and the bridge overhead framing every scene."
  },
  "bryant-park-winter-village": {
   "checked": "2026-11-02",
@@ -348,6 +282,41 @@
   "where": "Coney Island Beach at Stillwell Av",
   "why": "Thousands of people in costumes and swimsuits run into the Atlantic in midwinter, with raw reactions as they hit the water and come back out."
  },
+ "good-riddance-day": {
+  "checked": "2026-12-21",
+  "city": "nyc",
+  "ideas": [
+   {
+    "intent": "moment",
+    "recipe": "freeze",
+    "text": "A hand feeding a scrap of paper into the shredder, the face above it mid-grimace or mid-laugh.",
+    "title": "Into the shredder"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close on the strangest object someone has brought to destroy before it goes.",
+    "title": "What they brought"
+   },
+   {
+    "intent": "energy",
+    "recipe": "deep",
+    "text": "The whole line and the shredder small under the stacked screens of Times Square.",
+    "title": "Plaza under the screens"
+   }
+  ],
+  "lat": 40.7556,
+  "lon": -73.9866,
+  "map": "Broadway & W 42nd St, New York, NY",
+  "name": "Good Riddance Day, Times Square",
+  "source": "https://timessquarenyc.org/events/good-riddance-day",
+  "spot": "Arrive by 10:30 am and stand on the 42 St side of the plaza so the shredder and the line face you with One Times Square behind; the 20th edition this year, so expect press and a crowd.",
+  "start": "2026-12-28",
+  "time": "Mon 11 am to noon; free",
+  "type": "gathering",
+  "where": "Broadway between 42 St and 43 St, the plaza in front of One Times Square",
+  "why": "People line up to shred, smash and toss out the bad memories of 2026 in a small plaza, with the Times Square screens behind them, so there are expressive faces and odd objects for an hour."
+ },
  "grand-central-fair": {
   "checked": "2026-11-03",
   "city": "nyc",
@@ -420,6 +389,23 @@
   "where": "Hudson Yards Public Square, 33 St at Tenth Av",
   "why": "The Vessel's honeycomb lit against the glass towers, and lit tunnels across the plaza: strong geometry for night street work."
  },
+ "icp-japanese-women-photographers": {
+  "checked": "2026-12-21",
+  "city": "nyc",
+  "end": "2027-01-11",
+  "ideas": [],
+  "lat": 40.718,
+  "lon": -73.9893,
+  "map": "International Center of Photography, 84 Ludlow St, New York, NY",
+  "name": "I'm So Happy You Are Here: Japanese Women Photographers from the 1950s to Now, ICP",
+  "source": "https://www.icp.org/node/130080",
+  "spot": "Buy a timed ticket on icp.org before going; the Lower East Side streets around Essex Crossing are good for shooting after.",
+  "start": "2026-10-15",
+  "time": "Daily 10:30 am to 6:30 pm, Thu to 8 pm; timed tickets online",
+  "type": "photoshow",
+  "where": "ICP, 84 Ludlow St, Lower East Side",
+  "why": "Twenty-eight photographers including Ishiuchi Miyako, Hara Mikiko, Hiromix and Kawauchi Rinko, much of it everyday life and the Japanese street from the 1950s on; closes Jan 11."
+ },
  "klein-howard-greenberg": {
   "checked": "2026-12-14",
   "city": "nyc",
@@ -435,23 +421,6 @@
   "type": "photoshow",
   "where": "Fuller Building, 41 E 57 St, Suite 801, Midtown",
   "why": "Nearly 50 black-and-white prints from 1954 to the mid-1960s that pair Klein's New York, Paris, Moscow and Puerto Rico street photography with his fashion work shot on the street."
- },
- "leica-trade-in-dec": {
-  "checked": "2026-11-30",
-  "city": "nyc",
-  "end": "2026-12-20",
-  "ideas": [],
-  "lat": 40.7403,
-  "lon": -74.0068,
-  "map": "Leica Store and Gallery New York, 406 W 13th St, New York, NY",
-  "name": "Leica trade-in weekend, Leica Store New York",
-  "source": "https://www.eventbrite.com/e/trade-in-any-camera-trade-up-to-a-leica-at-leica-store-ny-tickets-2000659275750",
-  "spot": "The voucher must be used the same day on an item of equal or greater value; registration is on Eventbrite, walk-ins are first-come, first-served.",
-  "start": "2026-12-19",
-  "time": "Sat 10 am to 5:30 pm, Sun noon to 4:30 pm; walk-ins welcome",
-  "type": "camera",
-  "where": "Leica Store and Gallery, 406 W 13 St, Meatpacking District",
-  "why": "Bring any brand of camera or lens in clean working condition for an on-the-spot trade-in offer toward an in-stock Leica."
  },
  "lightscape-bbg": {
   "checked": "2026-11-09",
@@ -538,8 +507,7 @@
   "why": "A street market on Broadway beside Macy's windows, packed with shoppers, steam from food stalls and lit booths after dark."
  },
  "macys-windows": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-12-21",
   "city": "nyc",
   "end": "2027-01-03",
   "ideas": [
@@ -566,30 +534,13 @@
   "lon": -73.9878,
   "map": "Macy's Herald Square, 151 W 34th St, New York, NY",
   "name": "Macy's Herald Square holiday windows",
-  "source": "https://secretnyc.co/macys-holiday-windows-unveiling-2025/",
+  "source": "https://secretnyc.co/macys-holiday-windows-2026/",
   "spot": "The Broadway side, after dark. Stand back from the glass so the window and the faces lit by it share the frame.",
   "start": "2026-11-19",
-  "time": "From the unveiling (Thu Nov 20 in 2025, viewing from 4 pm); the 2026 date is not yet announced",
+  "time": "On view at all hours through the winter season; the 2026 windows follow an animated blue hippo through winter scenes",
   "type": "holiday",
   "where": "Macy's, Broadway at 34 St to 35 St",
-  "why": "Animated windows playing in sequence along Broadway, with Herald Square's crowds and yellow cabs reflected in the glass. In the parade's 100th year Macy's has promised special windows."
- },
- "naito-west-side-rendezvous": {
-  "checked": "2026-12-07",
-  "city": "nyc",
-  "end": "2026-12-17",
-  "ideas": [],
-  "lat": 40.7179,
-  "lon": -73.9967,
-  "map": "New York Life Gallery, 167 Canal St, New York, NY",
-  "name": "Katsu Naito: West Side Rendezvous, New York Life Gallery",
-  "source": "https://www.newyorklifegallery.com/",
-  "spot": "The show closes Dec 17. Hours are not posted, so check the gallery's site or call ahead; Canal Street below is good for shooting after.",
-  "start": "2026-11-06",
-  "time": "Gallery hours are not listed; check before going",
-  "type": "photoshow",
-  "where": "167-169 Canal St, 5th floor, Chinatown",
-  "why": "A solo photography show by Katsu Naito in a small fifth-floor gallery above Canal Street."
+  "why": "Animated windows playing in sequence along Broadway, with Herald Square's crowds and yellow cabs reflected in the glass."
  },
  "nostalgia-train": {
   "checked": "2026-12-14",
@@ -747,6 +698,42 @@
   "where": "Brick Presbyterian Church, Park Av at 91 St; the trees run down the Park Avenue malls from 54 St to 97 St",
   "why": "A mile and a half of white-lit firs down the middle of Park Avenue, the MetLife Building closing the view."
  },
+ "queens-farm-lantern-festival": {
+  "checked": "2026-12-21",
+  "city": "nyc",
+  "end": "2027-01-03",
+  "ideas": [
+   {
+    "intent": "odd",
+    "recipe": "night",
+    "text": "One person small beside a lantern animal many times their size.",
+    "title": "Scale"
+   },
+   {
+    "intent": "mood",
+    "recipe": "shallow",
+    "text": "A child's face lit by the glow of a lantern, everything else black.",
+    "title": "Lit from below"
+   },
+   {
+    "intent": "place",
+    "recipe": "silhouette",
+    "text": "The whole row of lanterns along a path with visitors in silhouette.",
+    "title": "Field of lanterns"
+   }
+  ],
+  "lat": 40.7466,
+  "lon": -73.7227,
+  "map": "Queens County Farm Museum, 73-50 Little Neck Pkwy, Queens, NY",
+  "name": "Winter Lantern Festival, Queens County Farm",
+  "source": "https://qns.com/2026/11/winter-lantern-festival-kicks-off-queens-farm/",
+  "spot": "Book the first slot at 5:30 pm for the last of the blue hour behind the lanterns; the farm is a long trip by subway and bus, so allow time, or drive and park on site.",
+  "start": "2026-11-19",
+  "time": "5:30 to 10 pm; nightly from Dec 18 to Jan 3 (Thu to Sun before that); timed tickets from $18, buy ahead",
+  "type": "light",
+  "where": "Queens County Farm Museum, 73-50 Little Neck Pkwy, Glen Oaks, Queens",
+  "why": "Giant illuminated lanterns set across the farm fields, with families walking between them in the dark: scale, colour and lit faces far from Manhattan."
+ },
  "saks-light-show": {
   "checked": "2026-11-03",
   "city": "nyc",
@@ -783,43 +770,6 @@
   "where": "Saks, Fifth Av at 49 St to 50 St, facing the Channel Gardens",
   "why": "The whole facade pulses with light to music, and the crowd on Fifth Avenue is lit by it every ten minutes."
  },
- "sixth-ave-ornaments": {
-  "approx": true,
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "end": "2027-01-03",
-  "ideas": [
-   {
-    "intent": "odd",
-    "recipe": "deep",
-    "text": "A person dwarfed by the ornaments.",
-    "title": "Giant baubles"
-   },
-   {
-    "intent": "mood",
-    "recipe": "night",
-    "text": "Radio City's sign reflected in a red ornament.",
-    "title": "Neon in the baubles"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "A family posing in front of the ornaments, caught between shots.",
-    "title": "The family photo"
-   }
-  ],
-  "lat": 40.7598,
-  "lon": -73.9813,
-  "map": "1251 Avenue of the Americas, New York, NY",
-  "name": "Giant ornaments on Sixth Avenue",
-  "source": "https://www.wnct.com/have-you-seen-this/iconic-red-christmas-ornaments-installed-atop-manhattan-fountain/amp/",
-  "spot": "Get low by the pool's edge for reflections, with the neon of Radio City behind.",
-  "start": "2026-11-20",
-  "time": "Up day and night through the season; the 2026 install date is not published",
-  "type": "light",
-  "where": "Sixth Av at 49 St to 50 St, opposite Radio City Music Hall",
-  "why": "Oversized red baubles in the fountain pool, with Radio City's neon across the avenue."
- },
  "threekings": {
   "checked": "2026-11-23",
   "city": "nyc",
@@ -827,6 +777,42 @@
   "start": "2027-01-06",
   "time": "9 am to 3 pm",
   "where": "Procession through East Harlem, hosted by El Museo del Barrio, 1230 Fifth Av"
+ },
+ "times-square-confetti-test": {
+  "checked": "2026-12-21",
+  "city": "nyc",
+  "ideas": [
+   {
+    "intent": "moment",
+    "recipe": "freeze",
+    "text": "A face turned up with confetti frozen in the air around it.",
+    "title": "Caught in the fall"
+   },
+   {
+    "intent": "energy",
+    "recipe": "drag",
+    "text": "A slow shutter on the confetti streaming down over the still crowd.",
+    "title": "Paper storm"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close on a handful of confetti with wishes written on the pieces.",
+    "title": "Reading the wishes"
+   }
+  ],
+  "lat": 40.758,
+  "lon": -73.9855,
+  "map": "Broadway & W 45th St, New York, NY",
+  "name": "New Year's Eve confetti test, Times Square",
+  "note": "The exact spot moves from year to year; One Times Square lists it as the morning of Dec 29 above Times Square.",
+  "source": "https://onetimessquare.com/holiday-happenings",
+  "spot": "Be in Times Square by 10:30 am and look for the press pen on the Broadway plazas between 43 St and 46 St; stand downwind so the confetti falls toward you and the crowd.",
+  "start": "2026-12-29",
+  "time": "Tue morning (11 am in 2025); free, outdoors",
+  "type": "gathering",
+  "where": "Times Square plazas on Broadway; in 2025 from the stage on the Broadway plaza between 45 St and 46 St",
+  "why": "Organizers throw handfuls of multicolored confetti over the crowd two days before New Year's Eve, so for a few minutes tourists are showered in paper in daylight."
  },
  "times-square-wishing-wall": {
   "checked": "2026-12-14",
