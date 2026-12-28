@@ -1,29 +1,29 @@
 {
  "_fixtures": {
-  "checked": "2026-12-21",
-  "games": [
-   {
-    "at": "2026-12-23T19:30",
-    "opp": "Jazz",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-12-25T12:00",
-    "opp": "Spurs",
-    "team": "knicks"
-   },
-   {
-    "at": "2026-12-27T18:00",
-    "opp": "Nets",
-    "team": "knicks"
-   }
-  ],
-  "note": "Sports data tool unavailable on 2026-12-21; kept the games still ahead from the previous check",
+  "checked": "2026-12-28",
+  "games": [],
+  "note": "Sports data tool unavailable on 2026-12-28; the Knicks games kept from the previous check have all been played, so no future home games are listed",
   "source": "league schedules via the sports data tool"
  },
  "_status": {
-  "checked": "2026-12-21",
-  "summary": "Added Good Riddance Day and the confetti test in Times Square, the Queens Farm Winter Lantern Festival and the ICP Japanese women photographers show, refreshed the Bergdorf and Macy's window sources to 2026 articles, removed four ended or poorly sourced events, kept three Knicks home games (sports tool unavailable)."
+  "checked": "2026-12-28",
+  "summary": "Confirmed the Prospect Park NYE fireworks for 2026, added the Flushing Lunar New Year Parade (Feb 6), Alex Webb at Aperture and ICP's Cameras and Coffee meet-up, removed the ended Grand Central fair, Nostalgia Train and Union Square market; no home games listed (sports tool unavailable)."
+ },
+ "aperture-alex-webb": {
+  "checked": "2026-12-28",
+  "city": "nyc",
+  "end": "2027-01-10",
+  "ideas": [],
+  "lat": 40.7812,
+  "lon": -73.977,
+  "map": "Aperture, 380 Columbus Ave, New York, NY",
+  "name": "Alex Webb: Walking Blues, Aperture",
+  "source": "https://aperture.org/exhibitions/",
+  "spot": "Free gallery; open Wednesday to Sunday, closed Monday and Tuesday. Closes Sunday Jan 10, so go this week or next; Columbus Avenue and the museum steps across 79th St are good for shooting after.",
+  "start": "2026-11-18",
+  "type": "photoshow",
+  "where": "Aperture gallery, 380 Columbus Av at 78 St, Upper West Side",
+  "why": "Magnum photographer Alex Webb's colour street photographs from about forty American cities, 2010 to 2025, made for his new monograph Walking Blues: layered, chance street moments in his signature style."
  },
  "bdc-ernest-cole-opening": {
   "checked": "2026-12-14",
@@ -41,22 +41,6 @@
   "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
   "why": "Opening night for Ernest Cole's photographs of the United States, documentary street work made after his exile from South Africa, with the BDC crowd of photographers in the room."
  },
- "bdc-harvey-wang-films": {
-  "checked": "2026-12-14",
-  "city": "nyc",
-  "ideas": [],
-  "lat": 40.8187,
-  "lon": -73.9176,
-  "map": "Bronx Documentary Center Annex, 364 E 151st St, Bronx, NY",
-  "name": "Screening and Q&A: Harvey Wang short film program, Bronx Documentary Center",
-  "source": "https://www.bronxdoc.org/events/upcoming",
-  "spot": "Free with an RSVP on the BDC Eventbrite page. Come early to see the Wang's World exhibition, which closes the next day.",
-  "start": "2027-01-09",
-  "time": "Sat 6:45 pm; free, RSVP through Eventbrite",
-  "type": "photoshow",
-  "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
-  "why": "Short films by Harvey Wang, the New York documentary photographer whose show Wang's World is up in the same building, followed by a Q&A."
- },
  "bdc-harvey-wang": {
   "checked": "2026-11-16",
   "city": "nyc",
@@ -72,6 +56,22 @@
   "type": "photoshow",
   "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
   "why": "An exhibition of Harvey Wang's photographs and films, decades of documentary work on New York people and their trades."
+ },
+ "bdc-harvey-wang-films": {
+  "checked": "2026-12-14",
+  "city": "nyc",
+  "ideas": [],
+  "lat": 40.8187,
+  "lon": -73.9176,
+  "map": "Bronx Documentary Center Annex, 364 E 151st St, Bronx, NY",
+  "name": "Screening and Q&A: Harvey Wang short film program, Bronx Documentary Center",
+  "source": "https://www.bronxdoc.org/events/upcoming",
+  "spot": "Free with an RSVP on the BDC Eventbrite page. Come early to see the Wang's World exhibition, which closes the next day.",
+  "start": "2027-01-09",
+  "time": "Sat 6:45 pm; free, RSVP through Eventbrite",
+  "type": "photoshow",
+  "where": "BDC Annex, 364 E 151 St, Melrose, the Bronx",
+  "why": "Short films by Harvey Wang, the New York documentary photographer whose show Wang's World is up in the same building, followed by a Q&A."
  },
  "bergdorf-windows": {
   "checked": "2026-12-21",
@@ -282,6 +282,41 @@
   "where": "Coney Island Beach at Stillwell Av",
   "why": "Thousands of people in costumes and swimsuits run into the Atlantic in midwinter, with raw reactions as they hit the water and come back out."
  },
+ "flushing-lunar-parade": {
+  "checked": "2026-12-28",
+  "city": "nyc",
+  "ideas": [
+   {
+    "intent": "energy",
+    "recipe": "freeze",
+    "text": "A lion dancer mid-leap with the crowd packed on the kerb behind.",
+    "title": "Lion in the air"
+   },
+   {
+    "intent": "moment",
+    "recipe": "zone",
+    "text": "Pre-focus on the kerb and wait for a child's face as the drums pass.",
+    "title": "First drums"
+   },
+   {
+    "intent": "odd",
+    "recipe": "detail",
+    "text": "Close on a costume head, a drum skin or a red envelope changing hands.",
+    "title": "Red and gold"
+   }
+  ],
+  "lat": 40.7638,
+  "lon": -73.8262,
+  "map": "Union St & 37th Ave, Flushing, Queens, NY",
+  "name": "Flushing Lunar New Year Parade",
+  "source": "https://www.nyctourism.com/events/lunar-new-year-parade-in-flushing-queens/",
+  "spot": "Arrive by 10:30 am at the start on 37th Avenue at Union Street, where the groups assemble and the lion dancers warm up; then walk ahead of the parade down Union Street for the crowd on the kerb.",
+  "start": "2027-02-06",
+  "time": "Sat from 11 am; free",
+  "type": "parade",
+  "where": "Starts at Union St and 37th Ave in Flushing and winds through downtown Flushing",
+  "why": "Queens's biggest Lunar New Year parade on New Year's Day itself: lion and dragon dancers, drum troupes and community groups from across Asia on packed downtown Flushing streets."
+ },
  "good-riddance-day": {
   "checked": "2026-12-21",
   "city": "nyc",
@@ -316,42 +351,6 @@
   "type": "gathering",
   "where": "Broadway between 42 St and 43 St, the plaza in front of One Times Square",
   "why": "People line up to shred, smash and toss out the bad memories of 2026 in a small plaza, with the Times Square screens behind them, so there are expressive faces and odd objects for an hour."
- },
- "grand-central-fair": {
-  "checked": "2026-11-03",
-  "city": "nyc",
-  "end": "2026-12-24",
-  "ideas": [
-   {
-    "intent": "place",
-    "recipe": "interior",
-    "text": "The aisle of stalls under Vanderbilt Hall's chandeliers.",
-    "title": "Under the chandeliers"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "A craftsperson at work at their stall.",
-    "title": "The maker"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "Next door, commuters blurring across the Main Concourse floor.",
-    "title": "Concourse at rush hour"
-   }
-  ],
-  "lat": 40.7523,
-  "lon": -73.9772,
-  "map": "Vanderbilt Hall, Grand Central Terminal, New York, NY",
-  "name": "Grand Central Holiday Fair",
-  "source": "https://grandcentralterminal.com/?p=67677",
-  "spot": "The hall's entrance from 42nd Street looks down the aisle under the chandeliers; then step into the Main Concourse for the commuters.",
-  "start": "2026-11-09",
-  "time": "Mon to Sat 10 am to 7 pm, Sun 11 am to 6 pm; Dec 17 to 23, 10 am to 8 pm; Dec 24 to 6 pm; closed Thanksgiving Day",
-  "type": "market",
-  "where": "Vanderbilt Hall, Grand Central Terminal",
-  "why": "Indoors, under the chandeliers of Vanderbilt Hall, next to the Main Concourse: the wet-day option."
  },
  "hudson-yards-lights": {
   "checked": "2026-11-03",
@@ -388,6 +387,25 @@
   "type": "light",
   "where": "Hudson Yards Public Square, 33 St at Tenth Av",
   "why": "The Vessel's honeycomb lit against the glass towers, and lit tunnels across the plaza: strong geometry for night street work."
+ },
+ "icp-cameras-coffee": {
+  "checked": "2026-12-28",
+  "city": "nyc",
+  "dates": [
+   "2027-01-09"
+  ],
+  "ideas": [],
+  "lat": 40.718,
+  "lon": -73.9893,
+  "map": "International Center of Photography, 84 Ludlow St, New York, NY",
+  "name": "Cameras and Coffee community meet-up, ICP",
+  "source": "https://www.icp.org/events",
+  "spot": "Free; held in ICP's cafe and shop, main entrance at 84 Ludlow St. Bring an unusual camera to show, and stay for the exhibition tour at 1 pm (the Japanese women photographers show closes Jan 11).",
+  "start": "2027-01-09",
+  "time": "Sat Jan 9, 11 am to noon; free",
+  "type": "camera",
+  "where": "ICP cafe and shop, 84 Ludlow St, Lower East Side",
+  "why": "ICP's monthly meet-up for photographers, collectors and camera enthusiasts, on the second Saturday: a room full of people to compare cameras and talk shop with."
  },
  "icp-japanese-women-photographers": {
   "checked": "2026-12-21",
@@ -542,47 +560,12 @@
   "where": "Macy's, Broadway at 34 St to 35 St",
   "why": "Animated windows playing in sequence along Broadway, with Herald Square's crowds and yellow cabs reflected in the glass."
  },
- "nostalgia-train": {
-  "checked": "2026-12-14",
+ "nye": {
+  "checked": "2026-11-16",
   "city": "nyc",
-  "dates": [
-   "2026-12-06",
-   "2026-12-13",
-   "2026-12-20",
-   "2026-12-27"
-  ],
-  "end": "2026-12-27",
-  "ideas": [
-   {
-    "intent": "odd",
-    "recipe": "interior",
-    "text": "A rider in period dress beside someone on a phone, under the old adverts.",
-    "title": "Then and now"
-   },
-   {
-    "intent": "place",
-    "recipe": "interior",
-    "text": "Down the car: rattan seats, fans and bulbs.",
-    "title": "The old car"
-   },
-   {
-    "intent": "moment",
-    "recipe": "zone",
-    "text": "Faces on a platform as the vintage train pulls in.",
-    "title": "Arrival"
-   }
-  ],
-  "lat": 40.7234,
-  "lon": -73.9898,
-  "map": "2 Av Station, E Houston St, New York, NY",
-  "name": "Holiday Nostalgia Train",
-  "source": "https://www.amny.com/news/subway-nostalgia-trains-mta-holidays-2026/",
-  "spot": "Board at the start, 2 Av–Houston, for room to move; ride the whole way and shoot the platforms as the old train pulls in among today's riders.",
-  "start": "2026-12-06",
-  "time": "Sundays 10 am to 5 pm; uptown trips start at 2 Av on the F track and run to 96 St on the Q, standard $3 fare",
-  "type": "holiday",
-  "where": "The F and Q lines, 2 Av–Houston St to 96 St–2 Av",
-  "why": "1930s subway cars with rattan seats, ceiling fans and old adverts; riders often come dressed for the period."
+  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
+  "start": "2026-12-31",
+  "where": "Times Square"
  },
  "nye-central-park": {
   "checked": "2026-11-03",
@@ -620,8 +603,7 @@
   "why": "Costumed runners setting off under fireworks over the Lake: a crowd lit by the bursts."
  },
  "nye-prospect-park": {
-  "approx": true,
-  "checked": "2026-11-03",
+  "checked": "2026-12-28",
   "city": "nyc",
   "ideas": [
    {
@@ -647,20 +629,13 @@
   "lon": -73.9705,
   "map": "Grand Army Plaza, Brooklyn, NY",
   "name": "New Year's Eve fireworks, Prospect Park",
-  "source": "https://www.cbsnews.com/newyork/news/nyc-2026-new-years-eve-fireworks-shows",
-  "spot": "Grand Army Plaza by the arch, or the Long Meadow's north end for open sky.",
+  "source": "https://nyctourism.com/events/new-years-eve-fireworks-at-prospect-park",
+  "spot": "Grand Army Plaza by the arch, or along Prospect Park West for open sky; be in place by 11:30 pm.",
   "start": "2026-12-31",
-  "time": "Music from 10 pm, fireworks at midnight, weather permitting (2025)",
+  "time": "Live music and hot drinks from 10 pm, fireworks at midnight; free",
   "type": "fireworks",
-  "where": "Grand Army Plaza and the north end of the Long Meadow, Prospect Park",
+  "where": "Grand Army Plaza at Eastern Parkway; also seen from Prospect Park West",
   "why": "Fireworks over the park with the Soldiers' and Sailors' Arch nearby, and a smaller, friendlier crowd than Manhattan."
- },
- "nye": {
-  "checked": "2026-11-16",
-  "city": "nyc",
-  "source": "https://business.nyctourism.com/press-media/press-releases/holidays-in-nyc-press-release-2026",
-  "start": "2026-12-31",
-  "where": "Times Square"
  },
  "park-avenue-trees": {
   "checked": "2026-11-03",
@@ -849,40 +824,5 @@
   "type": "holiday",
   "where": "Broadway plazas, 45 St to 47 St, Times Square",
   "why": "A steady stream of tourists and locals stop to write and read wishes under the Times Square screens, so there are faces and hands to work with all day."
- },
- "union-square-holiday-market": {
-  "checked": "2026-11-02",
-  "city": "nyc",
-  "end": "2026-12-24",
-  "ideas": [
-   {
-    "intent": "mood",
-    "recipe": "night",
-    "text": "Frame a vendor lit only by the lamps of the stall, with the dark park behind.",
-    "title": "Vendor in stall light"
-   },
-   {
-    "intent": "energy",
-    "recipe": "drag",
-    "text": "From a fixed spot at the end of an alley, let the crowd blur past a lit stall sign.",
-    "title": "Rush through the market"
-   },
-   {
-    "intent": "odd",
-    "recipe": "zone",
-    "text": "Pre-focus at a stall display and wait for a hurried commuter to pass the ornaments without looking.",
-    "title": "Commuter meets ornament"
-   }
-  ],
-  "lat": 40.7348,
-  "lon": -73.9906,
-  "map": "Union Square South Plaza, E 14th St & Broadway, New York, NY",
-  "name": "Union Square Holiday Market",
-  "source": "https://www.nyctourism.com/shopping/union-square-holiday-market/",
-  "spot": "Work the alleys between stalls just after dark on a weekday, when the stall lights are on and the after-work crowd is out; the subway exits on 14 St give a steady stream of people.",
-  "start": "2026-11-12",
-  "type": "market",
-  "where": "South end of Union Square Park, by E 14 St",
-  "why": "Rows of red-and-white stalls fill the south end of the park, with commuters from the subway exits cutting through shoppers and vendors."
  }
 }
